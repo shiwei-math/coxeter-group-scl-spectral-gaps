@@ -1,0 +1,2216 @@
+% Copyright (c) 2026 Shiwei Chen. MIT License.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.24in,textheight=9.1in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stable Commutator Length in Coxeter Groups and Extension from Parabolic Subgroups},
+ pdfauthor={Shiwei Chen},pdfsubject={MSC 2020: 20F55, 20F65, 20J06, 57M07}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\scl}{scl}
+\DeclareMathOperator{\rl}{rl}
+\DeclareMathOperator{\srl}{srl}
+\DeclareMathOperator{\tl}{tl}
+\DeclareMathOperator{\stl}{stl}
+\DeclareMathOperator{\Pc}{Pc}
+\DeclareMathOperator{\Def}{def}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\core}{core}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hyp}{\mathbb H^2}
+\newcommand{\Qh}{\mathcal Q}
+\newcommand{\Ext}{\mathcal E}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\one}{\mathbf 1}
+
+\begin{document}
+\title[Stable commutator length in Coxeter groups]{Stable Commutator Length in
+ Coxeter Groups and Extension from Parabolic Subgroups}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\renewcommand{\urladdrname}{ORCID}
+\urladdr{https://orcid.org/0009-0001-2523-700X}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 20F55, Secondary 20F65, 20J06, 57M07}
+\keywords{Coxeter group, parabolic subgroup, stable commutator length,
+ reflection length, quasimorphism, bounded cohomology}
+\thanks{Copyright \copyright\ 2026 Shiwei Chen. Distributed under the MIT License.}
+
+\begin{abstract}
+In every Coxeter group of finite rank, stable commutator length has a
+spectral gap on integral chains. We give an explicit bound and a zero
+criterion in terms of powers of irreducible parabolic components.
+Positivity passes from parabolic subgroups to the ambient group.
+In fact, homogeneous quasimorphisms on a finite-rank parabolic admit
+a bounded linear extension operator whose norm depends only on the
+parabolic diagram, even in infinite ambient rank. Stable reflection
+and torsion lengths have gaps in each finite-rank system. Across
+right-angled Coxeter groups of rank $d$, the optimal element gap for
+stable commutator length has order $1/d$, as witnessed by odd cycles.
+We also prove an integral-chain gap for finite-index subgroups and a
+label-independent bound of $1/1{,}720{,}320$ for triangle reflection groups.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $(W,S)$ be a Coxeter system and $U$ a parabolic subgroup. A
+commutator expression in $U$ is still one in $W$, so stable commutator
+length can only decrease under inclusion. Can a positive value fall to
+zero? Brandenbursky, Gal, K\k{e}dra and Marcinkowski
+\cite[Remark~1.F]{BGKM} ask this for elements of standard parabolics.
+Fournier-Facio, Lotz and Marquis \cite[Remark~1.14]{FFLM} ask the same
+question in their study of stable reflection length. We prove that
+positivity always survives. There is a quantitative version uniform
+over all ambient groups containing a given finite-rank parabolic.
+
+We use the presentation by involutions $s\in S$ with relations
+$(st)^{m_{st}}=1$ for distinct $s,t$ with $m_{st}<\infty$. Each
+off-diagonal label lies in $\{2,3,\ldots\}\cup\{\infty\}$. In the
+diagram we draw precisely the pairs with $m_{st}\ne2$. A parabolic is
+a conjugate of a standard subgroup $W_I=\langle I\rangle$, $I\subseteq S$.
+Irreducible factors correspond to connected components. In finite rank
+write $\Pc(w)$ for the least parabolic containing $w$. Its irreducible
+factors give a commuting decomposition of $w$. For a standard factor
+the symmetric form $B$ has diagonal 1 and entries
+$B_{st}=-\cos(\pi/m_{st})$ off the diagonal, with $\pi/\infty=0$.
+A factor is \emph{indefinite} if its form has a negative direction.
+
+Write $\cl,\rl,\tl$ for length in commutators, reflections (conjugates
+of generators), and torsion elements. The prefix $\mathrm{s}$ indicates
+stabilization, with the normalization in Section~\ref{sec:lengths}.
+An integral chain is a finite sum $c=\sum_i g_i$, allowing repetitions
+and writing negative coefficients using inverses. Every such chain in
+a Coxeter group is a real boundary, since the abelianization has exponent
+dividing two.
+
+\subsection{The zero criterion}
+Call an element \emph{achiral} if some positive power is conjugate to
+its inverse, and \emph{chiral} otherwise. Apply the following test to $c$.
+\begin{enumerate}
+\item Split each $g_i$ into the components of $\Pc(g_i)$. Keep the
+infinite-order chiral components in indefinite factors.
+\item Group the retained components by commensurability up to conjugacy
+and sign. In each class choose a reference $v$. Give a member $u$ weight
+$q/p$ if $xu^px^{-1}=v^q$ for some $x\in W$ and nonzero $p,q\in\Z$.
+\item Sum the weights separately in each class.
+\end{enumerate}
+The ratios are well defined and whether a sum vanishes is independent
+of the reference. We prove this in Section~\ref{sec:collect}.
+
+For finite $d=|S|>0$ put
+\[
+ R=\Z[2\cos(\pi/m_{st}):s\ne t,\ m_{st}<\infty],
+ \qquad D=\rank_{\Z} R .
+\]
+Reduce the geometric representation modulo $3R$. Let $E$ be the
+maximum element order in its image and $\kappa$ the largest orbit
+size under conjugation on the reduced reflections.
+
+\begin{mainthm}[Integral chains and parabolic positivity]\label{thm:A}
+For every finite-rank Coxeter system, $\scl_W(c)=0$ exactly when all
+the class sums vanish. If $\scl_W(c)>0$, then
+\begin{equation}\label{eq:gap}
+ \scl_W(c)\ \ge\ \delta_W:=\frac{1}{12\kappa E(d+2)}
+ \ \ge\ \frac{1}{6(d+2)(3^{dD}-1)^2}.
+\end{equation}
+For an integral chain in any parabolic $U$ one has
+$\scl_U(c)>0$ if and only if $\scl_W(c)>0$.
+For an element $w$ the positive case occurs exactly when at least one
+component is retained. In that case
+\[
+ \srl_W(w)\ge\stl_W(w)\ge 2\scl_W(w)\ge 2\delta_W.
+\]
+Otherwise the reflection lengths of all powers of $w$ are bounded.
+\end{mainthm}
+
+The empty system has only zero values. The strict gap requested in
+\cite[Question~1.17]{FFLM} holds with $C(W)=\delta_W$ for $d>0$.
+The reflection-length growth dichotomy, exact parabolic restriction
+for reflection length, and the element criterion in irreducible
+indefinite type with full parabolic closure are due to
+\cite[Theorem~A, Lemma~1.13 and Theorem~2.3]{FFLM}. Theorem~\ref{thm:A}
+also gives the boundedness or quasimorphism dichotomy of
+\cite[Definition~1.E and Theorem~5.B]{BGKM} without a restriction on
+the braid labels.
+
+\subsection{Varying the group}
+In a right-angled Coxeter group (RACG) all labels are $2$ or $\infty$.
+Chen and Heuer \cite[Theorem~6.16 and Corollary~6.18]{CH} obtained a
+chain gap depending on the length of an opposite path. Their
+Question~6.17 asks for a single positive element gap over all RACGs.
+The answer is negative.
+
+\begin{mainthm}[Odd cycles]\label{thm:B}
+In every rank-$d$ RACG, positive integral-chain $\scl$ is at least
+$1/(12(d+2))$. For the RACG with diagram $C_{2m+1}$, $m\ge2$,
+there is a Coxeter element $g$ such that, with $N=\lceil m/2\rceil$,
+\[
+ \frac{1}{12(2m+3)}\le\scl(g)\le\frac1N,\qquad
+ 2\scl(g)\le\stl(g)\le\frac6N .
+\]
+In particular $g^2\in[W,W]$ has positive $\scl$ at most $2/N$.
+The infima of positive element $\scl$, integral-chain $\scl$ and
+element $\stl$ over rank-$d$ RACGs are each of order $1/d$.
+\end{mainthm}
+
+Our diagram is the complement of the commutation graph used in \cite{CH}.
+The lower estimate also follows from their path bound. We give a
+direct proof to isolate the role of the colors in \eqref{eq:gap}.
+The examples do not give a vanishing sequence for $\srl$.
+
+\newpage
+\subsection{Extension}
+Write $\Qh(G)$ for real homogeneous quasimorphisms on $G$, with
+defect seminorm $\Def$. It is a norm for groups generated by torsion.
+
+\begin{mainthm}[Extension from a parabolic]\label{thm:C}
+Let $(W,S)$ have arbitrary rank, $I\subseteq S$ be finite and $U=W_I$.
+There is a linear map $\Ext_I:\Qh(U)\to\Qh(W)$ satisfying
+\[
+  (\Ext_I\psi)|_U=\psi,\qquad
+  \Def(\Ext_I\psi)\le C(I)\Def(\psi),
+\]
+where $C(I)\ge1$ depends only on the labeled diagram on $I$.
+For every finite real chain $c$ in $U$,
+\begin{equation}\label{eq:distortion}
+ C(I)^{-1}\scl_U(c)\le\scl_W(c)\le\scl_U(c).
+\end{equation}
+Restriction $H_b^2(W;\R)\to H_b^2(U;\R)$ has a bounded linear
+right inverse. These conclusions hold also for conjugates of $U$.
+\end{mainthm}
+
+Corollary~\ref{cor:coh} shows that $H_b^2(W;\R)$ is infinite
+dimensional precisely when there is a finite irreducible indefinite
+subdiagram, and is zero otherwise. Positivity of $\scl$ passes from any parabolic, even of
+infinite rank. A single connected, locally finite diagram of infinite
+rank can nevertheless have no positive element gap for $\scl$ or $\stl$.
+
+\begin{mainthm}[Finite index and triangles]\label{thm:D}
+Every finite-index subgroup $\Gamma$ of a finite-rank Coxeter group
+has a positive lower bound on the finite positive values of integral-chain
+$\scl_\Gamma$. Its zero criterion includes a sum over a finite group
+acting on each affine translation lattice. There is a finite-index normal
+subgroup in which every nonidentity element is detected by a homogeneous
+quasimorphism, possibly a homomorphism.
+
+For all rank-three Coxeter systems, independently of the labels,
+\[
+  \scl_W(c)>0\quad\Longrightarrow\quad
+  \scl_W(c)\ge\frac{1}{1{,}720{,}320}
+\]
+for every integral chain $c$.
+\end{mainthm}
+
+\subsection{A parabolic with infinite centralizer}
+Consider $S=\{a,b,c,d,e,f\}$ with labels
+\begin{equation}\label{eq:six}
+ m_{ab}=m_{ac}=m_{bc}=m_{ef}=\infty,\qquad
+ m_{ad}=m_{bd}=m_{de}=3,
+\end{equation}
+and all other labels $2$. Put $P=\langle a,b,c\rangle=C_2*C_2*C_2$,
+$g=abc$, $z=ef$. The odd path $a,d,b$ makes $a$ and $b$ conjugate
+in $W$, since $(st)s(st)^{-1}=t$ at label 3. Their images in
+$P_{\rm ab}$ are distinct, so $P$ is no retract. The infinite cyclic
+group generated by $z$ centralizes $P$. On the trees used below, even
+an entire projected axis for $g^4$ has an infinite pointwise stabilizer
+in $W$. In Section~\ref{sec:six} we nevertheless obtain $\scl_W(g)\ge1/120$.
+
+The key is that a short list of periods on a tree recovers a parabolic
+\emph{as a subgroup}. After two such subgroups have been identified,
+we can control a stabilizer inside their common subgroup. This
+argument uses trees from disjoint walls as in Py \cite[Section~2]{Py}
+and directed counts as in Clay, Forester and Louwsma
+\cite[Section~6]{CFL}. Caprace and Marquis \cite[Theorem~E]{CM}
+recover an irreducible parabolic from sufficiently separated transverse
+walls for a fixed element. Here the number of periods is bounded by
+the rank. The grouping of powers is related to the chiral classes
+of Bestvina, Bromberg and Fujiwara \cite[Theorem~4.2]{BBF}.
+We need an arithmetic estimate for their signed sums that is uniform
+in the number of terms.
+
+Sections~\ref{sec:lengths}--\ref{sec:racg} prove
+Theorems~\ref{thm:A} and~\ref{thm:B} and give the corresponding
+gap for product lengths in Corollary~\ref{cor:products}. Sections~\ref{sec:gates}--\ref{sec:extend}
+construct the section of restriction. The proof uses a projection
+bound internal to the source diagram and a modification of projection
+sets due to Bestvina, Bromberg, Fujiwara and Sisto \cite{BBFS}.
+Sections~\ref{sec:virtual} and~\ref{sec:triangles} give the two
+arguments for Theorem~\ref{thm:D}.
+
+\section{Lengths and quasimorphisms}\label{sec:lengths}
+
+Use $[x,y]=xyx^{-1}y^{-1}$. The length of the identity is zero.
+For a chain $c=g_1+\cdots+g_m$ in a group $G$, set
+$R_n=g_1^n\cdots g_m^n$. If $c$ has zero image in $H_1(G;\R)$, its
+image in the abelianization has finite order dividing some $b\ge1$.
+We use
+\begin{equation}\label{eq:def}
+ \scl_G(c)=\lim_{\substack{n\to\infty\\ b\mid n}}
+ \frac{1}{n}\min_{x_i\in G}
+ \cl_G\left(\prod_{i=1}^m x_i g_i^n x_i^{-1}\right).
+\end{equation}
+Otherwise set $\scl_G(c)=\infty$. In a Coxeter group one may take $b=2$.
+For $\tl,\rl$ on elements we divide the length of the $n$th power
+by $n$ and take the limit over all positive integers.
+
+Replacing one factor by a conjugate changes a product by multiplication
+by a conjugate of a commutator. So does swapping two adjacent factors.
+The minimum in \eqref{eq:def} therefore differs from $\cl_G(R_n)$ by
+at most $m$. Gathering corresponding factors of $R_nR_k$ shows that
+$\cl_G(R_n)+m^2$ is subadditive on multiples of $b$. This proves
+existence of the limit, and common multiples show its independence
+of $b$. Gathering repetitions and cancelling inverse pairs costs a
+bounded number of swaps. The same subadditivity argument without
+swaps gives the element limits for the other two lengths.
+
+A quasimorphism $f:G\to\R$ has finite defect
+$\Def(f)=\sup_{x,y}|f(xy)-f(x)-f(y)|$. Its homogenization is
+\[
+ \bar f(g)=\lim_{n\to\infty} f(g^n)/n,\qquad
+ |\bar f(g)-f(g)|\le \Def(f),\qquad \Def(\bar f)\le 2\Def(f).
+\]
+Indeed $f(g^n)+\Def(f)$ is subadditive and bounded below linearly.
+Iteration gives the middle estimate. Subsequences and the product
+$g^ng^{-n}$ give homogeneity for all integer exponents. Conjugating
+a power changes $f$ by an amount bounded independently of the power,
+so $\bar f$ is conjugacy invariant. To see the last bound, expand
+$(xy)^n$ as $x^n$ followed by $n$ conjugates of $y$. Multiplication
+costs at most $n\Def(f)$ and replacing each conjugate value by
+$\bar f(y)$ costs at most as much. Divide by $n$ and pass to the limit.
+Homogenization is linear.
+
+Every $\phi\in\Qh(G)$ is invariant under conjugation, vanishes on
+torsion and is additive on commuting elements, the last assertion by
+taking powers. Write $\phi(c)=\sum_i\phi(g_i)$. Since
+$|\phi([x,y])|\le\Def(\phi)$, for $m>0$ and $b\mid n$ we have
+\begin{equation}\label{eq:easy}
+ n|\phi(c)|\le \big(2\cl_G(R_n)+m-1\big)\Def(\phi).
+\end{equation}
+For some applications we use generalized Bavard duality
+\cite[Theorem~2.79]{Cal}, \cite[Theorem~1.2]{KKMMM}. On real
+boundaries with finite support, the homogeneous continuous extension
+of \eqref{eq:def} from rational chains satisfies
+\begin{equation}\label{eq:bavard}
+ \scl_G(c)=\sup_{\phi\in\Qh(G),\ \Def(\phi)>0}
+       \frac{|\phi(c)|}{2\Def(\phi)} .
+\end{equation}
+Here continuity is on each finite-dimensional subspace, evaluation
+is linear in $c$, and an empty supremum means zero. For elements of
+a Coxeter group, $n|\phi(g)|\le \tl(g^n)\Def(\phi)$ by factoring
+into torsion elements. This proves $2\scl\le\stl\le\srl$ as in
+\cite[Lemma~1.15]{FFLM}.
+
+\section{Parabolic closure and finite reduction}
+
+Until Section~\ref{sec:extend} we work in finite rank. We include the
+root arguments to keep track of which stabilizers and conjugators
+are internal to a parabolic. For structural results on conjugacy and
+centralizers in Coxeter groups see Marquis \cite[Section~9]{Mar}.
+
+\subsection{Roots and walls}
+Use the basis $(e_s)_{s\in S}$ of $\R^S$ and let
+$s(v)=v-2B(v,e_s)e_s$. These isometries satisfy the defining relations.
+At finite label $m$ the two-plane is positive definite, the product
+is a rotation through $2\pi/m$ up to sign, and the common perpendicular
+is fixed. Write $\ell$ for word length. Its parity changes under
+multiplication by a generator, since sending all generators to $-1$
+defines a character.
+
+We recall the sign test. The vector $we_s$ has nonnegative coordinates
+when $\ell(ws)>\ell(w)$ and nonpositive coordinates otherwise. Induct
+on $\ell(w)$, the descent case following by applying the ascent case
+to the shorter $ws$. In a nonempty ascent case choose a reduced word
+ending in $t\ne s$. Among such words maximize the length $j$ of the
+alternating suffix in $s,t$, and call the prefix $u$. At finite label
+$m$ one has $j<m$ by the braid relation on the last $m$ letters.
+Both $s,t$ are ascents of $u$, since a descent would cancel the first
+letter of the suffix or extend it. Applied to $e_s$, the suffix gives
+coefficients $b_j,b_{j+1}$ in some order, with
+\[
+ b_0=0,\qquad b_1=1,\qquad b_{i+1}=-2B_{st}b_i-b_{i-1}.
+\]
+This follows by successive reflections. They are nonnegative since
+$b_i=\sin(i\pi/m)/\sin(\pi/m)$ at a finite label and $b_i=i$ otherwise.
+Induction on $u$ proves the assertion. A nonidentity element has a
+descent, proving faithfulness. Applying the same proof to a subset
+of $S$ gives its standard presentation and equality of lengths, by
+testing successive ascents of a reduced word in that subset.
+
+The roots $we_s$ have squared norm 1. A pair $\{\alpha,-\alpha\}$
+determines a reflection $r_\alpha$ uniquely and conversely, by its
+$(-1)$-eigenspace. Call a root positive if its coordinates are
+nonnegative. A generator changes only its own coordinate and hence
+preserves positivity except on its simple root. A wall partitions
+chambers $x\in W$ by the sign of $x^{-1}\alpha$. The edge $x,xs$
+changes precisely the wall sign of $xe_s$. Along a reduced gallery
+(edge path) from 1 each step changes a wall from the original side
+to the other, by the sign test. Thus a reduced gallery from $x$ to
+$y$ crosses each separating wall once and no others, by translation.
+In particular every element inverts finitely many positive roots.
+Also the representation is discrete, since a matrix close to the
+identity cannot send any simple root to a negative root.
+
+\begin{lemma}\label{lem:height}
+There are finitely many positive roots of height (sum of coordinates)
+at most any fixed $A$. A root supported on $I$ is a root of $W_I$.
+Every nonzero coordinate of a positive root is at least one.
+\end{lemma}
+\begin{proof}
+For a positive root $\alpha$ of height at most $A$,
+$1=\sum_s\alpha_s B(\alpha,e_s)$ gives $B(\alpha,e_s)\ge1/A$
+at some nonzero coordinate. Unless $\alpha=e_s$, reflection at $s$
+preserves positivity and drops the height by at least $2/A$.
+This reaches a simple root in boundedly many steps, without leaving
+the original coordinate subspace. Reversing the descent increases
+one coordinate at each step. On first becoming positive a coordinate
+is a sum of neighboring coordinates with weights $-2B_{ij}\ge1$
+on diagram edges. Induction gives the final assertion.
+\end{proof}
+
+\subsection{Intersections and normalizers}
+For $x$ shortest in $W_I x W_J$, the map $x^{-1}$ sends simple roots
+of $I$ to positive roots, and $x$ does likewise for $J$. The same
+holds for positive roots of the corresponding subsystems by expansion.
+Testing successive ascents shows that $\ell(ux)=\ell(u)+\ell(x)$
+and $\ell(xv)=\ell(x)+\ell(v)$ for $u\in W_I$, $v\in W_J$. We have
+\begin{equation}\label{eq:intersection}
+ W_I\cap xW_Jx^{-1}=W_{I\cap xJx^{-1}}.
+\end{equation}
+Indeed if $ux=xv$ and $u\ne1$, choose a left descent $s\in I$ of $u$.
+Then $v^{-1}x^{-1}e_s$ is negative by additivity. Since $v^{-1}$
+changes only $J$-coordinates, the positive root $x^{-1}e_s$ is
+supported on $J$. Expand $e_s$ as a nonnegative combination of the
+positive roots $xe_j$, $j\in J$. Every term with nonzero coefficient
+is supported on $\{s\}$, hence equals $e_s$ before scaling. Thus
+$s\in xJx^{-1}$. Strip this descent and induct. The other inclusion
+is immediate.
+
+For a general representative $u x v$ the intersection changes by
+conjugation by $u$ inside $W_I$. Thus an intersection is parabolic
+inside either subgroup. Equality of the two subgroups in
+\eqref{eq:intersection} forces $x$ to carry $J$ onto $I$, by the
+formula in both directions and $S\cap W_I=I$. The latter follows
+from the sign test. This proves invariance of rank and diagram. If a parabolic is
+properly contained in another, it standardizes to a proper subset
+of the latter's generators, so its rank is strictly smaller. A minimal-rank parabolic
+containing any set is therefore its unique least parabolic, by
+intersection. Internal and ambient closures agree. Components of a
+standard diagram give a direct product by the presentation, and
+transport of diagrams shows that the resulting factors of a parabolic
+are intrinsic up to ordering. Each component of $w$ in $\Pc(w)$ has
+full parabolic closure in its factor, since otherwise one could
+replace that factor by a proper parabolic.
+
+Write $I^\perp$ for generators outside $I$ commuting with every element
+of $I$.
+\begin{lemma}\label{lem:normal}
+If $W_I$ is infinite irreducible and $W_J$ conjugate to it, then
+$J=I$. Moreover $N_W(W_I)=W_I\times W_{I^\perp}$.
+If $h$ has infinite order and $\Pc(h)=P$ is irreducible, then
+$\Pc(h^j)=P$ for every nonzero $j$.
+\end{lemma}
+\begin{proof}
+Take a shortest transporter in the double coset as above, so $x$ sends
+the simple roots of $J$ onto those of $I$. For any such $x\ne1$ choose
+a left descent $s$. It lies outside $I$. The negative root $x^{-1}e_s$
+has a negative coordinate outside $J$, since $x$ takes the $J$-span
+onto the $I$-span. For $u\in W_I$ the root $ue_s$ is positive, whereas
+$x^{-1}ue_s=(x^{-1}ux)x^{-1}e_s$ stays negative by that outside
+coordinate. Thus $W_I e_s$ is finite. If $s$ failed to commute with
+some $i\in I$, subtracting $ie_s$ from $e_s$ would put $e_i$ in the
+span of this orbit. Invariance and connectivity would put the whole
+$I$-span there. The faithful action on that span would factor through
+a finite permutation group, a contradiction. Thus $s\in I^\perp$.
+The shorter $sx$ still transports the simple roots. Induction gives
+$J=I$ and $x\in W_{I^\perp}$. Restoring the two end factors gives the
+normalizer formula.
+
+Inside $P$, the normalizer of any proper infinite irreducible
+parabolic is proper parabolic by the formula and connectivity.
+Now $h$ normalizes $\Pc(h^j)$ and permutes its irreducible factors.
+There is an infinite factor, and every infinite factor is preserved,
+since distinct ones standardize simultaneously to different infinite
+types. Its normalizer inside $P$ contains $h$, so this factor is $P$.
+\end{proof}
+
+\subsection{Congruence and semidefinite factors}
+The ring $R$ is generated by finitely many algebraic integers, each
+a sum of a root of unity and its inverse. Monic relations give finite
+generation over $\Z$, so $R$ is free of rank $D$ and
+$\bigcap_j3^jR=0$. Also $1\notin3R$, since $1/3$ is no algebraic
+integer. All representing matrices have entries in $R$. Let $H$
+be the kernel of reduction modulo $3R$.
+
+\begin{lemma}\label{lem:congruence}
+The subgroup $H$ is normal, torsion-free and of finite index.
+\end{lemma}
+\begin{proof}
+The target is finite, so only torsion-freeness needs proof.
+If the kernel contained nontrivial torsion, taking a power would
+give a matrix of prime order $p$ of the form
+$1+3^j A$ with $j\ge1$ and some entry of $A$ outside $3R$.
+Expand its $p$th power, subtract 1, divide by $3^j$ and reduce
+modulo $3R$. For $p\ne3$ this gives $pA=0$ modulo 3, impossible.
+For $p=3$ divide instead by $3^{j+1}$ to get $A=0$ modulo 3.
+\end{proof}
+
+Positive definite type is finite by discreteness and compactness.
+Conversely a finite group preserves a positive definite form by
+averaging. The fixed hyperplane of $s$ shows that its $s$th row is
+a positive multiple of the $s$th row of $B$, with equal multipliers
+on connected components by symmetry. Thus finite type is positive
+definite. Call connected positive semidefinite singular type
+\emph{affine}, including the infinite dihedral case.
+
+\begin{lemma}\label{lem:semi}
+In a positive semidefinite standard subgroup $U$, let $G=2B$ on
+its own span. The kernel $T$ of the action modulo $\ker G$ is free
+abelian of finite rank and finite index. Each $v\in U$ has bounded
+reflection length on its powers, and some positive power has bounded
+commutator length on all its powers.
+\end{lemma}
+\begin{proof}
+Under any embedding of the coefficient field the absolute values
+of the off-diagonal entries of $G$ cannot increase. Indeed, extend
+to a common cyclotomic field. The conjugates of $2\cos(\pi/m)$ have
+the form $2\cos(j\pi/m)$ with $j$ prime to $2m$. Comparison with
+the original form on the vector of absolute coordinates shows that
+the conjugated form is still positive semidefinite. Thus every entry
+of $Gu$, $u\in U$, has absolute value at most 2 under every embedding,
+by invariance and Cauchy--Schwarz. These algebraic integers have
+bounded degree, so only finitely many occur, by bounding all coefficients
+of their monic minimal polynomials. Hence the quotient action has
+finite image. Each element of $T$ is $1+A$ where $A$ maps into
+$\ker G$ and vanishes on it, since each reflection fixes the radical.
+Such maps commute and $(1+A)^j=1+jA$. Finite generation follows from
+finite index, proving the assertion about $T$.
+
+For any abelian normal subgroup $T$ of finite index $b$, choose coset
+representatives $t_i$ and define transfer by
+\begin{equation}\label{eq:transfer}
+ V(u)=\prod_{i=1}^b t_{\pi_u(i)}^{-1}u t_i,\qquad
+ u t_i T=t_{\pi_u(i)}T .
+\end{equation}
+All factors lie in $T$. Expanding $V(uv)$ and reindexing by $\pi_v$
+proves multiplicativity. On $a\in T$ this equals $\prod_i t_i a t_i^{-1}$
+since inverse representatives induce the same list of conjugation
+actions up to order. In $U$ the image has exponent dividing two.
+Taking $a=v^b$ therefore gives
+\begin{equation}\label{eq:affcom}
+ v^{2b^2n}=\prod_{i=1}^b [a^{2n},t_i],
+\end{equation}
+as the product on the right is $a^{2bn}V(a)^{-2n}$. Each commutator
+costs at most $2\rl(t_i)$ reflections. Finitely many remainders
+suffice for all powers.
+\end{proof}
+
+\section{Recovering parabolics from tree segments}\label{sec:trees}
+
+\subsection{One tree per color}
+Color a wall by the matrix of its reflection modulo $3R$. The colors
+form a finite $W$-set under conjugation, fixed pointwise by $H$. Two
+distinct reflections of one color have product in $H\setminus\{1\}$
+and hence of infinite order. Their unit roots satisfy
+$|B(\alpha,\beta)|\ge1$, since otherwise their span is positive
+definite, with the common perpendicular fixed, contradicting discreteness.
+
+Two walls \emph{cross} if all four choices of signs occur at chambers.
+Whenever $|B(\alpha,\beta)|\ge1$ for distinct walls, they cannot cross.
+Choose signs with $B(\alpha,\beta)\le-1$. Alternating the two reflections
+produces roots
+\begin{equation}\label{eq:dihedral}
+ b_{j+1}\alpha+b_j\beta,\qquad
+ b_0=0,\quad b_1=1,\quad b_{j+1}=-2B(\alpha,\beta)b_j-b_{j-1}.
+\end{equation}
+Indeed they come alternately from the two starting roots by words of
+length $j$ beginning on the left with $r_\alpha$ for $j>0$.
+Here $b_{j+1}\ge b_j+1$, so the roots define infinitely many distinct
+walls. A chamber seeing both initial roots positive and one seeing
+both negative would be separated by all these walls.
+
+For a color $C$, identify chambers having the same signs on all its
+walls. Equivalently, collapse the components obtained by deleting the
+edges of color $C$ from the Cayley graph, by the reduced gallery
+property. Keep a single edge for each wall of $C$. Two gallery edges
+crossing the same wall agree on each other wall sign of $C$, since
+disagreement would give all four sectors. Thus endpoints are well
+defined. This connected graph is a tree $T_C$, since each edge
+separates by its own sign. Its edges retain the individual reflections
+as labels. The maps $\pi_C:W\to T_C$ satisfy
+\begin{equation}\label{eq:distance}
+ \sum_C d_{T_C}(\pi_C(x),\pi_C(y))=\ell(x^{-1}y).
+\end{equation}
+Indeed a reduced gallery projects without repeating edges after
+stationary steps are deleted. An element $w$ takes $T_C$ to $T_{wC}$
+and conjugates the labels. An element of $H$ cannot invert an edge,
+as it would take the root to its negative. The root is nonzero modulo
+$3R$, being the image of a basis vector under an invertible matrix.
+
+A tree isometry either has bounded orbits or translates on a unique
+line, its axis. To see this minimize vertex displacement $p$. For
+$p>0$ the paths to the forward and backward images of a minimizing
+vertex cannot share the first edge, since moving along it reduces
+displacement by two or gives an inversion when $p=1$. An inversion
+fixes the edge midpoint. In the remaining case iterating gives a
+line, and off the line the displacement increases by twice the
+distance to it. Every nonempty invariant subtree contains this line,
+by considering segments between opposite iterates. Denote translation
+length by $\tau_C$, setting it to zero for bounded orbits.
+An infinite-order $a\in H$ translates in at least one tree, by
+\eqref{eq:distance} and finiteness of word balls.
+
+A \emph{residue} $xW_I$ has stabilizer $P=xW_Ix^{-1}$ for left
+multiplication. Its image in $T_C$ is a subtree whose edge labels
+are precisely the reflections of $P$ of color $C$. Indeed internal
+gallery edges have such labels, and each reflection in $P$ preserves
+the residue and switches sides of its wall. A gallery in the residue
+therefore crosses it. This also shows that every reflection in $P$
+lies in one irreducible factor. If $a\in H\cap P$ translates, its
+axis labels belong to $P$.
+
+On a finite segment the parabolic closure of all labels equals the
+closure of the extreme labels. Every residue for a parabolic containing
+the two extreme reflections projects onto a subtree containing both
+edges, and thus all intervening edges. For distinct extreme edges
+this closure is infinite irreducible. The reflections have infinite-order
+product, so they cannot belong to different factors, and minimality
+excludes unused factors.
+
+\subsection{An internal stabilizer estimate}
+For a vector $v$ with positive coordinates we will use the identity
+\begin{equation}\label{eq:dirichlet}
+ B(y,y)=\sum_{i<j}(-B_{ij})v_i v_j
+ \left(\frac{y_i}{v_i}-\frac{y_j}{v_j}\right)^2
+ +\sum_i\frac{(Bv)_i}{v_i}y_i^2 ,
+\end{equation}
+obtained by expanding the squares.
+
+\begin{lemma}\label{lem:central}
+Let $r,s$ label distinct edges of the same color and suppose
+$P=\Pc(r,s)$ is indefinite. Then $C_P(r)\cap C_P(s)$ is finite.
+\end{lemma}
+\begin{proof}
+Standardize $P=W_I$ and use its own roots. Choose independent roots
+$\alpha,\beta$ of $r,s$ with $B(\alpha,\beta)\le-1$.
+Some chamber in $P$ sees equal signs, since otherwise the partitions
+would coincide, impossible on an edge crossing just one wall. Reverse
+both signs if necessary and change chambers in $P$ to make both roots
+positive. Minimize their height sum among such simultaneous translates
+by Lemma~\ref{lem:height}.
+
+All coordinates of $v=\alpha+\beta$ in $I$ are positive. A missing
+coordinate would put both reflections in a proper standard parabolic.
+If $e_i$ is either root, $B(v,e_i)\le0$. For every other $i$,
+reflection preserves positivity of both, so minimality gives the same
+inequality. Put $Z=\{i:(Bv)_i=0\}$. If $Z=I$,
+\eqref{eq:dirichlet} would contradict indefiniteness. On vectors
+supported on $Z$ the last sum vanishes. Equality in the first sum
+forces all ratios to be constant by connectivity, hence zero since
+$Z\ne I$. Thus $W_Z$ is finite.
+
+If $xv=v$ and $i$ is a left descent of $x\in P$, then
+$B(v,e_i)=B(v,x^{-1}e_i)\ge0$ by negativity of the root on the right.
+So $i\in Z$. Stripping descents proves that the stabilizer of $v$
+is $W_Z$. The simultaneous centralizer acts by signs on the two root
+lines, and the kernel fixes $v$. This proves finiteness.
+\end{proof}
+
+Both restrictions matter. In \eqref{eq:six} all labels from $P$ commute
+with $z$. In affine type with three labels 3 let $h=(abc)^2$ and
+$x=(bac)^2$. Direct reflection multiplication gives
+\[
+ h=1+3\one(1,0,-1),\qquad x=1+3\one(0,1,-1),
+ \qquad \one=(1,1,1)^t .
+\]
+The two shears commute and $x$ commutes with $a$. The distinct
+reflections $a,hah^{-1}$ have the same color and generate an infinite
+subgroup, so their closure is the whole group since every proper
+standard subsystem is finite. Yet $x$ has infinite order and
+centralizes both.
+
+\begin{lemma}[Recovery]\label{lem:recovery}
+Suppose $a\in H$, $P=\Pc(a)$ is infinite irreducible of rank $r$,
+and $a$ translates by $p>0$ on $T_C$. Every segment of $rp$ edges
+on the axis has labels with parabolic closure $P$. If $P$ is indefinite, the pointwise
+stabilizer of the segment in $H\cap P$ is trivial, and
+$C_{H\cap P}(a)$ is infinite cyclic.
+\end{lemma}
+\begin{proof}
+From the first edge $e$ in the forward direction form the closures
+$P_j$ of the labels of $e,ae,\ldots,a^j e$. They lie in $P$, start in
+rank one, and are infinite irreducible for $j\ge1$. If $P_j=P_{j+1}$,
+then $aP_ja^{-1}\subseteq P_j$ and ranks give equality. This cannot
+occur at $j=0$, and for $j\ge1$ the normalizer argument of
+Lemma~\ref{lem:normal} forces $P_j=P$. Hence $P_{r-1}=P$.
+The required edges fit since $(r-1)p+1\le rp$.
+
+Fixing the extreme edges centralizes their labels, so
+Lemmas~\ref{lem:central} and~\ref{lem:congruence} give the stabilizer
+assertion. Each centralizing element preserves the axis and its ends,
+since an end exchange inverts a translation there. Its signed
+displacement is an integer, and this homomorphism has trivial kernel
+by the stabilizer assertion. Its image contains $p$.
+\end{proof}
+
+\begin{lemma}[Comparison]\label{lem:compare}
+Let $a,b\in H$ have irreducible indefinite closures $P,Q$, with
+$\rank Q\le r=\rank P$. Suppose $a,b$ translate by $p,q>0$ on
+$T_C,T_{C'}$ respectively. If $x\in W$ takes a forward segment of
+$(r+2)p$ edges on the first axis into the second, then $xPx^{-1}=Q$.
+If also $q\le p$, then
+\begin{equation}\label{eq:compare}
+ b^p=(xax^{-1})^{\eta q},
+\end{equation}
+where $\eta=1$ for matching orientations and $\eta=-1$ otherwise.
+\end{lemma}
+\begin{proof}
+By recovery, $xPx^{-1}$ is the closure of the translated labels.
+All belong to $Q$, so ranks force equality without any bound on $q$.
+Now $a'=xax^{-1}$ and $b$ lie in $H\cap Q$. Orient the overlap
+by $a'$. Reading $[a',b]$ from right to left gives partial shifts
+\[
+ 0,\quad-\eta q,\quad-p-\eta q,\quad-p,\quad0.
+\]
+Their range is $p+q$. The starting positions for which all moves
+stay inside the overlap form an interval of length at least
+$(r+2)p-(p+q)\ge rp$. The commutator fixes that interval pointwise,
+so it is trivial by Lemma~\ref{lem:recovery}. Injectivity of signed
+displacement on $C_{H\cap Q}(a')$ gives \eqref{eq:compare}.
+\end{proof}
+
+For example in $C_2*C_2*C_2$ the word $((abc)^{4n}ab)^3$ contains
+$n$ periods of $(abc)^4$, for arbitrary $n$. Both words reduce to the
+identity modulo 3 in the reflection representation, and all their
+positive powers are reduced. In every active color the longer gallery
+therefore contains these projected periods. No nonzero powers are
+conjugate, since the cyclic letter counts of one word are balanced
+and those of the other are not. This illustrates the use of $q\le p$
+in the second assertion.
+
+\subsection{Directed counts}\label{sec:count}
+Let $\Lambda\le W$ and fix a directed tree segment $\sigma$ of
+positive length. For vertices $u,v$ in one tree let $N(u,v)$ be the
+maximum number of pairwise edge-disjoint directed $\Lambda$-translates
+of $\sigma$ in the oriented path $[u,v]$. Only copies in that tree
+are allowed. For $y\in[u,v]$,
+\[
+ 0\le N(u,v)-N(u,y)-N(y,v)\le1,
+\]
+since at most one copy straddles $y$. Thus $f(u,v)=N(u,v)-N(v,u)$
+has absolute splitting error at most one. Splitting at the median
+of a tree triangle gives triangle error at most three.
+
+Sum $f(\pi_C(x),\pi_C(y))$ over the $\Lambda$-orbit of the pattern
+color to obtain $F(x,y)$. This is invariant under simultaneous left
+multiplication by $\Lambda$, and the orbit has size at most $\kappa$.
+The homogenization $\phi_\sigma$ of $w\mapsto F(1,w)$ on $\Lambda$
+has defect at most $6\kappa$. For $b\in H\cap\Lambda$ one may compute
+its value using a different base vertex in each tree. Indeed two
+triangle errors and the two endpoint terms cost a bounded amount
+independent of the power, by invariance under $b$. Bounded orbits
+contribute zero and for a translation one may count on its axis.
+
+\section{Collecting powers and proving the gap}\label{sec:collect}
+
+\subsection{The denominator in one class}
+For every infinite-order $u$ take $M>0$ with $u^M\in H$.
+Equation~\eqref{eq:distance} gives
+\[
+ \lim_{n\to\infty}\frac{\ell(u^n)}{n}
+   =\frac1M\sum_C\tau_C(u^M)>0 .
+\]
+Indeed the displacement formula gives the limit along multiples of
+$M$, and intermediate exponents change length by a bounded amount.
+The limit is conjugacy invariant and scales by the absolute value of
+the exponent. In particular conjugate powers of one infinite-order
+element have equal absolute exponents.
+
+Power equalities can be raised to common multiples and composed.
+This proves transitivity of the relation in the zero test, invariance
+of achirality within a class, and multiplicativity of the ratios.
+Their absolute values are fixed by the length limits. Two possible
+signs would give conjugate opposite powers of the reference, contrary
+to chirality. Changing reference thus multiplies all weights in a
+class by the same nonzero rational number.
+
+Fix one class of retained components $u_i$ with reference $v$.
+Conjugate the $u_i$ separately, keeping the notation, so that
+\[
+  u_i^{n_i}=v^N,\qquad n_i\in\Z\setminus\{0\},\quad N>0,\quad v^N\in H.
+\]
+Take a common multiple on the reference side and enlarge it to
+ensure the last condition. Each $u_i$ has the same closure
+$P=\Pc(v^N)$ by Lemma~\ref{lem:normal}. Put
+\[
+ L=C_P(v^N),\qquad Z=H\cap L=\langle z\rangle .
+\]
+Here $Z$ is infinite cyclic by Lemma~\ref{lem:recovery}. It is normal
+of finite index in $L$ and central there, since $L$ fixes the nonzero
+power $v^N$ of $z$ by conjugation. Also $\Pc(z)=P$.
+
+Identify $Z$ with $\Z$ by $z\mapsto1$. Transfer \eqref{eq:transfer}
+from $L$ to $Z$, divided by $[L:Z]$, gives a homomorphism
+$t:L\to\Q$ with $t(z)=1$. Its image contains $\Z$ and is contained
+in $[L:Z]^{-1}\Z$, hence equals $e^{-1}\Z$ for some positive integer
+$e$. Choose $y\in L$ with $t(y)=1/e$. If $j$ is the order of its
+reduction, then $y^j\in Z$, so $e\mid j$ and $e\le E$. Every
+$u_i\in L$ has a power in $Z$, whence
+\[
+ \phi(u_i)=t(u_i)\phi(z),\qquad
+ \frac{t(u_i)}{t(v)}=\frac{N}{n_i}
+ \qquad(\phi\in\Qh(W)).
+\]
+Consequently a nonzero sum of $t(u_i)$ has magnitude at least $1/E$.
+This bound is taken separately in each class.
+
+\subsection{A single surviving class}
+Discarded components evaluate to zero on every homogeneous
+quasimorphism by finite order, achirality or \eqref{eq:affcom}.
+Adding on commuting factors and inverting the chosen generators when
+necessary gives, simultaneously for all $\phi\in\Qh(W)$,
+\begin{equation}\label{eq:collected}
+ \phi(c)=\sum_{i=1}^s m_i\phi(z_i),
+ \qquad m_i\in\Q,\quad m_i\ge1/E .
+\end{equation}
+There is one $z_i\in H$ for each nonzero class sum. The $z_i$ are
+chiral with irreducible indefinite closures and pairwise inequivalent.
+
+Suppose $s>0$. First maximize the rank $r$ of the closures, then
+maximize the translation length $p$ among all the tied $z_i$ and
+\emph{all} their colors. Let $a$ realize this maximum. Choose a
+forward segment $\sigma$ of length $(r+2)p$ on that axis and count
+with $\Lambda=W$. On an axis of a smaller-rank $z_i$ no translate
+can occur in either direction by the first part of
+Lemma~\ref{lem:compare}, regardless of its period. For equal rank
+the competing period is at most $p$, so \eqref{eq:compare} excludes
+all other classes. A reversed copy on any axis of $a$ would give
+conjugate opposite powers by the length limit, contradicting chirality.
+Thus all contributions on $a$ are nonnegative. On the selected axis,
+translates by $a^{(r+2)j}$ pack consecutively. We obtain
+\[
+ \phi_\sigma(a)\ge\frac1{r+2},\qquad
+ \phi_\sigma(c)\ge\frac1{E(r+2)},\qquad
+ \Def(\phi_\sigma)\le6\kappa .
+\]
+Applying \eqref{eq:easy} and dividing by $n$ proves the first
+inequality in \eqref{eq:gap}. In particular the number of terms in
+$c$ has disappeared before any numerical estimate is made.
+
+For completeness the zero implication has a direct commutator proof.
+Suppose all sums vanish. Split $R_n$ into powers of its commuting
+components. Work along even multiples of a fixed integer chosen for
+this finite list. Finite components disappear, semidefinite ones
+cost boundedly many commutators by \eqref{eq:affcom}, and for
+$xu^jx^{-1}=u^{-j}$ one has $u^{2jk}=[u^{jk},x]$.
+For each retained class make $n$ divisible by all $|n_i|$ above.
+After the individual conjugations its factors multiply to
+$(v^N)^{\sum_i n/n_i}=1$. Conjugating and gathering the factors
+costs only boundedly many commutators by Section~\ref{sec:lengths}.
+Thus the limit is zero. The empty chain also has value zero.
+
+\subsection{Numerical bounds}
+The reduced image embeds in $\GL_{dD}(\F_3)$ by its action on
+$(R/3R)^d$. On an elementary divisor of degree $f$ and multiplicity
+$a$ (a block for the $a$th power of an irreducible polynomial of
+degree $f$), the order divides
+$(3^f-1)3^{\lceil\log_3 a\rceil}$. Indeed the first factor kills the
+semisimple part over $\F_{3^f}$ and the second kills the remaining
+unipotent part by the binomial formula. Since
+$3^{\lceil\log_3 a\rceil}\le3^{a-1}$, the bound is at most $3^{fa}-1$.
+Multiplying over blocks gives $E\le3^{dD}-1$. A reflection matrix
+is determined by a root up to sign by
+$r_\alpha=1-\alpha(\alpha^t 2B)$. A reduced root is nonzero and
+different from its negative. Hence $\kappa\le(3^{dD}-1)/2$, proving
+the second bound in \eqref{eq:gap}.
+
+If $m$ is the largest finite off-diagonal label (take $m=2$ if
+absent), one may replace $D$ in that bound by
+\[
+ D_*=\min\left\{m^{\binom d2},\
+      \varphi\big(2\lcm(1,\ldots,m)\big)\right\},
+\]
+where $\varphi$ is Euler's totient. The rational span of $R$ is a
+field since it is a finite-dimensional domain. Each generator has
+degree at most its label, and all lie in the common cyclotomic field
+of the displayed conductor.
+
+\subsection{Parabolics and individual elements}
+For $c$ in a parabolic $U$ we may assume $U$ standard. Closures and
+factors agree internally and externally. Suppose nonzero powers of
+two infinite-order components with irreducible closures are conjugate
+in $W$. Standardize their closures separately inside $U$. By
+Lemma~\ref{lem:normal} the powers have the same closures as the original
+components, the two standard types coincide, and the transporter
+acts on this factor by an inner automorphism. Thus a conjugator exists
+in $U$. This includes reversal of a power and preserves all class
+weights. The zero criteria in $U$ and $W$ agree.
+
+For a single element no two retained components can cancel, since
+their distinct infinite factors standardize simultaneously and cannot
+be conjugate. If none survive, the same finite, semidefinite and
+achiral formulas used above bound $\rl(w^n)$ independently of $n$,
+using $\rl([u,x])\le2\rl(x)$ and finitely many remainders in each
+factor. Otherwise the detector above gives positive $\scl$. This
+completes the proof of Theorem~\ref{thm:A}.
+
+\begin{corollary}[Product lengths]\label{cor:products}
+Suppose a symmetric conjugation-invariant generating set $Y$ contains
+the reflections and every member is a product of at most $b\ge1$
+torsion elements. Then either $\ell_Y(w^n)$ is bounded or its stable
+length is at least $2\delta_W/b$, with the same zero set as $\scl$
+on elements.
+\end{corollary}
+\begin{proof}
+Use $\tl(w)/b\le\ell_Y(w)\le\rl(w)$. For the set of all products
+of at most $b$ torsion elements, grouping factors gives exactly
+$\lceil\tl(w)/b\rceil$ before stabilization, and thus $\stl(w)/b$
+afterwards. The same argument works for products of reflections.
+For any symmetric conjugation-invariant generating set consisting
+of torsion elements the assertion holds with $b=1$, even without
+the containment hypothesis, since
+$\ell_Y\le(\max_{s\in S}\ell_Y(s))\rl$ in finite rank.
+\end{proof}
+
+\subsection{The six-generator example}\label{sec:six}
+Return to \eqref{eq:six}. In $P$ a reduced spelling has no equal
+adjacent letters. Uniqueness follows by acting by insertion with
+cancellation on reduced words. Two cyclically reduced words of length
+at least two are conjugate precisely up to cyclic rotation. Indeed
+conjugating by a letter at one end rotates the word, while a letter
+cancelling at neither end wraps it. In the latter case the remaining
+reduced conjugator creates no cancellation and cyclic reduction
+removes the wrapping. Hence $g=abc$ has no power conjugate to its
+inverse in $P$, and has full parabolic closure there. Its form is
+indefinite since $B(\one,\one)=-3$ on these three coordinates.
+
+Here $D=1$. We detail the small color computation. For a column
+$v\in\F_3^6$ let $[v]$ be the lexicographically smaller of $v,-v$
+using representatives $0,1,2$. Start with the six coordinate vectors
+and repeatedly adjoin
+\[
+ [v-(2Bv)_i e_i]\qquad(v\text{ in the previous set},\ i=1,\ldots,6).
+\]
+The following are the successive new columns, with entries concatenated.
+Each row uses every column obtained earlier, including the initial six.
+The next step adds none.
+\[
+\begin{array}{c|l}
+ 1&000012,\ 000110,\ 010100,\ 012000,\ 100100,\ 102000,\ 120000\\
+ 2&000112,\ 010110,\ 012100,\ 100110,\ 102100\\
+ 3&010112,\ 012110,\ 100112,\ 102110,\ 112100\\
+ 4&012112,\ 102112,\ 112110\\
+ 5&112112,\ 112210\\
+ 6&112212\\
+ 7&112222
+\end{array}
+\]
+Thus at most 30 colors occur. Distinct reduced lines give distinct
+matrices by the $(-1)$-eigenspace. Direct multiplication gives
+$g^4,z^3\in H$, and the successive wall columns along $(abc)^4$ are
+\[
+ (100000,\ 120000,\ 012000,\ 001000)
+\]
+repeated three times. The bi-infinite periodic gallery is reduced,
+so $g^4$ translates by three on each of these four lines. All their
+edges have labels in $P$, hence are fixed pointwise by $z^3$ since
+it preserves colors, centralizes $P$ and has no inversions.
+In particular $g^4$ and $g^4z^3$ act identically on these lines.
+Their nonzero powers have closures of ranks three and five respectively.
+Indeed inside $P\times\langle e,f\rangle$ every parabolic splits as
+a product of parabolics, and the nonzero powers of $z$ have full
+parabolic closure in the second factor. Thus the two motions on this
+line agree even though no nonzero powers are conjugate.
+
+Take all forward consecutive pairs on these four lines and all their
+$W$-translates. We claim that none is a reverse pair. Consecutive
+projected edges come from positions $i,i+4$ in the periodic spelling
+$(s_i)$ of $abc$. After removing the common prefix and cyclically
+rotating, the product of their labels reads
+\[
+ s_i s_{i+1}s_{i+2}s_{i+3}s_{i+4}s_{i+3}s_{i+2}s_{i+1}.
+\]
+It is cyclically reduced and uses all three letters. Hence the two
+labels have closure $P$, by the conjugacy test above. Any transporter
+between two such pairs normalizes $P$, so preserves each internal
+reflection class by Lemma~\ref{lem:normal}. The ordered classes are
+$ab,bc,ca$, disjoint from their reverses.
+
+Sum $+1$ for each forward pair and $-1$ for each reversed pair along
+a tree path, allowing overlaps. At a split at most one pair straddles
+the cut. The median argument of Section~\ref{sec:count} again gives
+a homogenized defect at most $6\cdot30$. On each active line the path
+for $g^{4n}$ has $3n-1$ forward pairs and none backward, with the
+base vertex on the line. All other trees contribute zero. Thus
+\[
+ \phi(g)=3,\qquad \scl_W(abc)\ge\frac{3}{2\cdot6\cdot30}
+ =\frac1{120}.
+\]
+For comparison \eqref{eq:gap} gives $1/2{,}096{,}640$ for any positive
+integral chain here since $E\le728$. On the chain
+\[
+ c_j=(g^5z^2)+(d g^{-3}d^{-1})+((ed)g^{-j}(ed)^{-1})
+\]
+the pair count gives $3(2-j)$, since $z$ is reversed by $e$.
+The zero test gives $\scl(c_2)=0$.
+
+\section{Odd cycles and the right-angled gap}\label{sec:racg}
+
+Heuer \cite{Heu} proved the sharp $1/2$ gap on nonidentity elements
+of the commutator subgroup of a right-angled Artin group. The graph
+product gap of Chen and Heuer \cite[Section~5]{CHgraph} for vertex
+groups without 2-torsion leaves open the behavior of involutions.
+We first derive a rank bound for RACGs and then construct small
+positive values using a deletion argument related to
+\cite[Lemma~6.13]{CH}.
+
+\subsection{Invariant colors}
+Color each reflection by the generator to which it is conjugate.
+These $d$ classes are distinct by abelianization, and each is
+$W$-invariant. The form is integral and every generator acts as the
+identity modulo 2. Thus for two roots of the same color the pairing
+is odd, being congruent to $B(e_s,e_s)$ modulo 2. In particular its
+absolute value is at least one, and for distinct walls the product of
+the reflections has infinite order by the unbounded recurrence
+\eqref{eq:dihedral}. The tree construction applies to the whole
+group. Inversions give bounded orbits and do not affect counts along
+translation axes.
+
+We justify the stronger stabilizer assertion needed without $H$.
+In a RACG the centralizer of $s$ is the standard subgroup on its
+star, meaning $s$ and the other letters commuting with it. Recall
+the following word rule. Modulo interchanges of commuting neighbors,
+a spelling is reduced precisely when no two copies of the same letter
+can be made adjacent. To see this, take the classes of spellings
+satisfying the latter condition. Right multiplication by a letter
+deletes its movable final occurrence if one exists and otherwise
+appends it. A movable occurrence is unique, and the test of whether
+all following letters commute with it is unchanged by allowed swaps.
+Deletion leaves a reduced class by moving the letter to the end first.
+These operations are involutions. For distinct commuting letters,
+neither operation changes whether the other has a movable occurrence,
+and the two operations commute. Thus they define a right action of
+the presentation. Applying it to the empty word proves the rule and
+uniqueness up to swaps.
+
+Shorten a conjugator $w$ on the right by the star subgroup. If
+the resulting minimal word is nonempty, $wsw^{-1}$ is reduced.
+Indeed any cancellable pair across the center would give a letter
+commuting with $s$ movable to the end of $w$, and cancellation with
+the center would give a movable $s$. Both violate minimality. This
+proves the centralizer formula. Thus in an irreducible indefinite
+$P$ the simultaneous centralizer of two reflections with closure $P$
+is parabolic, by intersection inside $P$. If nontrivial it contains
+a reflection, whose own centralizer is a proper conjugate of a star
+subgroup of $P$ containing both reflections. This contradicts their
+closure.
+
+Consequently recovery, comparison and cyclicity of the internal
+centralizer hold with $H=W$ for these trees. Each class is collected
+directly in an infinite cyclic centralizer, giving integral coefficients
+in \eqref{eq:collected}. Each pattern uses one invariant tree and
+costs defect at most six. The proof of Theorem~\ref{thm:A} now gives
+$1/(12(d+2))$ on positive integral chains.
+
+\subsection{A short product of reversible blocks}
+Use generators $s_0,\ldots,s_{2m}$ in cyclic order on the
+noncommutation cycle, with $m\ge2$. Put
+\[
+ \begin{gathered}
+ v=2m,\qquad u=m-1,\qquad N=\lceil m/2\rceil,\\
+ A=s_0s_2\cdots s_{2m-2},\qquad B'=s_1s_3\cdots s_{2m-1},\\
+ h=AB',\qquad g=h s_v,\qquad
+ k=h\text{ with }s_u\text{ deleted},\qquad l=k s_v .
+ \end{gathered}
+\]
+Every edge defines a retraction onto $C_2*C_2$ by killing all other
+generators. The image of $g$ is a nonzero translation. In the infinite dihedral group the even words are translations
+and commute with each other. A conjugator reversing a nonzero power
+must therefore have odd total parity on the two endpoints of every
+edge. Writing its individual parities as $x_i$
+gives $x_i+x_{i+1}=1$ modulo 2 around the cycle. Summation contradicts
+oddness of the cycle. Also the abelianization vector of $g$ is all
+ones, so no proper parabolic contains it, and
+$B(\one,\one)=-(2m+1)$. The lower bound just proved applies.
+
+The upper bound follows from the identity
+\begin{equation}\label{eq:deletion}
+ g^N=h^N k^{-N}l^N.
+\end{equation}
+Indeed $h^{-N}(h s_v)^N$ is the product of $h^{-j}s_v h^j$ in
+decreasing order $j=N-1,\ldots,0$. Conjugation by either commuting
+layer $A,B'$ enlarges the set of letters used by at most one graph
+step. Letters of the layer outside the closed one-neighborhood
+commute through the word and through the rest of the layer, then
+cancel. At every step in the $2j$ layers the letter $s_u$ can be
+omitted since
+\[
+ 2j\le2(N-1)<m=d_{C_{2m+1}}(u,v).
+\]
+Thus the ordered product is unchanged on replacing $h$ by $k$, and
+equals $k^{-N}l^N$.
+
+Each of $h,k,l$ lists the vertices of an induced forest once.
+In a forest all orders are related by commutations and cyclic
+rotations. To prove this, regard the order as a circular spelling and
+remove a leaf, allowing an isolated vertex. By induction the shorter
+circle can be rearranged as desired. If the removed leaf intervenes
+in an adjacent interchange on the shorter circle, slide it past one
+of the two letters, possible since it has at most one neighbor.
+With the shorter circle fixed, the leaf can reach any gap without
+passing its sole neighbor. This proves the assertion. In particular
+each word is conjugate to the product listing one part of a bipartition
+and then the other. Each part squares to one. Every power of a product
+$ab$ of two involutions is again a product of at most two involutions,
+since $a$ reverses $ab$ and $(ab)^j a$ squares to one.
+
+It follows that $\tl(g^N)\le6$. Every homogeneous quasimorphism
+vanishes on each of the three blocks in \eqref{eq:deletion}, giving
+$N|\phi(g)|\le2\Def(\phi)$. Duality \eqref{eq:bavard} proves the upper
+bound on $\scl$. Homogeneity gives the claim on $g^2$. A commuting
+$C_2$ factor fills in even ranks with no change of $\scl$ or $\stl$
+on the given elements, by inclusion and projection. This proves
+Theorem~\ref{thm:B}. A commuting layer may require many reflections,
+so the same argument gives no decay estimate for $\srl$.
+
+\section{Projections to conjugate parabolics}\label{sec:gates}
+
+We now construct the extension operator. Hull and Osin
+\cite[Theorem~1.4]{HO} extend quasi-cocycles from hyperbolically
+embedded subgroups. An infinite parabolic centralized by an outside
+infinite direct factor need not even be almost malnormal.
+Tao \cite[Theorem~1.3]{Tao} gives an extension criterion using
+hyperbolicity of a relative Cayley graph and control on cycles.
+Here we use the geometry of residues. For coning off wide regions
+and for related consistency estimates in finite-rank Coxeter groups,
+see Cashen, Chu and Tao \cite{CCTmodel} and
+\cite[Section~4.2.6, Proposition~4.4]{CCThhg}. We will need constants
+depending only on the source, including when outside labels vary.
+
+\subsection{Coordinates and gates}
+Assume first that $W$ has finite rank and $U=W_I$ is infinite
+irreducible of rank $r$. For later use we allow affine $U$.
+Give $U$ the left-invariant word metric $d_I$ generated by
+\[
+ Y_I=\bigcup_{J\subsetneq I}W_J.
+\]
+It gives every proper standard residue diameter at most one.
+Let $\calP$ be the set of conjugates of $U$, or a subfamily invariant
+under a subgroup $\Lambda\le W$ under consideration. For
+$P=gUg^{-1}$ call $gU$ a fiber for $P$, with coordinates $gu\mapsto u$.
+
+The \emph{gate} $p_A(x)$ to a residue $A$ is its unique chamber
+nearest to $x$ in the ordinary word metric. Indeed, after translating
+to a standard residue, take a shortest representative of the
+appropriate coset. The one-sided length additivity preceding
+\eqref{eq:intersection} gives
+\[
+ d(x,y)=d(x,p_A(x))+d(p_A(x),y)\qquad(y\in A)
+\]
+for ordinary distance $d$. This proves uniqueness. The gate retains
+exactly the prescribed signs of $x$ on walls cutting $A$ (those with
+both sides represented in $A$). Otherwise a gallery via the gate to
+a chamber on the original side would repeat a wall. The remaining
+signs are fixed on $A$. This also proves composition of gates for
+nested residues.
+
+By Lemma~\ref{lem:normal}, another fiber has the form $g t U$,
+$t\in W_{I^\perp}$. Identify $gu$ with $gtu$. A path in the
+perpendicular directions changes no $P$-wall sign, so the identified
+gates agree for all $x$. The resulting metric space of identified
+chambers is denoted $X_P$ and the gate by $p_P(x)$. Changing $g$ to
+$gu_0t$ changes all coordinates by left multiplication by $u_0^{-1}$.
+Thus the group acts by isometries between corresponding spaces and
+the gates are equivariant. The union of all fibers is the enlarged
+residue
+\[
+ R_P=gW_{I\cup I^\perp},\qquad \operatorname{Stab}(R_P)=N_W(P).
+\]
+For $P\ne Q$ put $\pi_P(Q)=p_P(R_Q)$. Also include a separately
+tagged one-point domain for each chamber $x$, and put
+$\pi_P(x)=\{p_P(x)\}$. Projections to a one-point domain are its
+unique singleton. Projections of a domain to itself are unused.
+
+\begin{lemma}\label{lem:gates}
+The gate image of a residue in a residue is a residue. If the
+stabilizer of a residue $A$ does not contain $P$, then $p_P(A)$ has
+$d_I$-diameter at most one. In particular $\diam\pi_P(Q)\le1$ for
+distinct $P,Q\in\calP$.
+\end{lemma}
+\begin{proof}
+After translation put the target and source in nearest position
+$W_J,xW_K$ with $x$ shortest in its double coset. Then $p_{W_J}(x)=1$.
+Any wall separating two gates cuts both residues by the sign property,
+so its reflection lies in their stabilizer intersection
+$W_L$, $L=J\cap xKx^{-1}$, by \eqref{eq:intersection}. A reduced
+gallery from 1 to any gate stays in $W_L$, since whenever the prefix
+lies there, so does the next simple letter by its conjugated reflection.
+Conversely each $t\in W_L$ is the gate of $tx$ by equivariance.
+
+More generally, a reduced gallery in a fiber from $a$ to $b$ with
+letter set $J\subseteq I$ has wall reflections generating $aW_Ja^{-1}$.
+Indeed after conjugation by $a^{-1}$ one recovers the successive
+letters from the reflections by stripping the already recovered
+prefixes. Relative distance greater than one forces $J=I$. For
+gates of chambers in $A$ all these walls cut $A$, proving the
+second assertion.
+
+Finally $P$ cannot lie in $N_W(Q)=Q\times Q^\perp$ for $P\ne Q$,
+where $Q^\perp$ denotes the transported perpendicular factor.
+Otherwise it is parabolic internally by intersection, hence lies in
+one factor by irreducibility. The first gives equality by rank.
+The second would standardize a conjugate of $W_I$ in $W_{I^\perp}$,
+contradicting Lemma~\ref{lem:normal}. Apply the second assertion to
+$R_Q$.
+\end{proof}
+
+\subsection{A bound for one coordinate}
+A height bound would control every coordinate at once. The crossing
+condition below will bound just one, while the others can be large.
+
+\begin{lemma}\label{lem:coordinate}
+For fixed finite $I$ and $A>0$, the positive values at most $A$
+of any one coordinate of roots of $W_I$ form a finite set.
+\end{lemma}
+\begin{proof}
+Reverse a height descent as in Lemma~\ref{lem:height}. Starting from
+a simple root, each update increases just one coordinate. There is
+a lower bound $\epsilon_I>0$ for every positive increment. Indeed
+the increment is $2|B(\alpha,e_i)|$. If $0<|B(\alpha,e_i)|<1$, the
+two reflections generate a finite group by discreteness on their
+positive definite plane. Its order is at most the size $J$ of the
+congruence image of $U$ in its own representation, by
+Lemma~\ref{lem:congruence}. The angle is a multiple of $\pi/j$ for
+some $j\le J$, as the product rotates through twice the angle.
+Its distance from $\pi/2$ is at least $\pi/(2J)$, so
+$\epsilon_I=1/J$ suffices by $\sin t\ge 2t/\pi$ for $0\le t\le\pi/2$.
+The other case $|B(\alpha,e_i)|\ge1$ is immediate.
+
+Follow the dependencies of the final coordinate backwards. Mark it
+and retain an update exactly when its coordinate is marked at that
+stage. At each retained update mark all neighbors of that coordinate.
+The old and new values sum to the weighted sum of the neighbors,
+with each nonzero weight at least one. If the new value is at most
+$A'$, each neighbor is at most $2A'$ since the old value is no larger.
+Earlier values only decrease. Keeping each mark once made, at most
+$r-1$ new marks are added, so every retained update ends at a value
+at most $2^{r-1}A$. The number retained is at most
+$r2^{r-1}A/\epsilon_I$. Deleting the others leaves the desired final
+coordinate unchanged, since at each retained update all its inputs
+have been traced back. There are finitely many initial roots and
+retained words of this bounded length.
+\end{proof}
+
+\subsection{Crossing a single external wall}
+
+\begin{lemma}\label{lem:external}
+There is a constant $B_I$ depending only on the diagram on $I$ with
+the following property. Let $t\notin P$ be a reflection which does
+not commute with all of $P$. If every wall of a reduced gallery in
+a $P$-fiber crosses the wall of $t$, the endpoints have relative
+distance at most $B_I$.
+\end{lemma}
+\begin{proof}
+Put the fiber in standard position $U$. The positive root $\beta$
+of $t$ has a nonzero coordinate outside $I$ by
+Lemma~\ref{lem:height}. Every root in $U\beta$ keeps this coordinate
+and hence stays positive. Minimize height in this orbit, translating
+the gallery by the same element of $U$. Then $b_i=-B(\beta,e_i)\ge0$
+for $i\in I$.
+
+Choose a strictly positive vector $v$ on $I$ with $B|_I v\le0$.
+Indeed the symmetric nonnegative matrix $1-B|_I$ has largest eigenvalue
+at least 1 since $U$ is infinite. A maximizing unit vector for its
+quadratic form may be replaced by its coordinatewise absolute value,
+and connectivity forces a nonnegative eigenvector to be strictly
+positive. Some nonzero outside coordinate of $\beta$ is adjacent
+to $I$. Otherwise the root lies in the subsystem on $I\cup I^\perp$
+and hence entirely in the perpendicular factor, contrary to the
+assumption on $t$. Positive coordinates are at least one also in the
+ambient system. Extending $v$ by zero, we get
+\[
+ \sum_{i\in I}v_i b_i=-B(\beta,v)\ge\tfrac12\min_{i\in I}v_i,
+ \qquad \max_{i\in I} b_i\ge
+ \lambda_I:=\frac{\min_{i\in I}v_i}{2\sum_{i\in I}v_i}>0.
+\]
+Here the internal part contributes nonnegatively, and the outside
+edge has $-B_{ij}\ge1/2$.
+
+Fix a maximizing $i$. A positive internal root $\alpha$ of any gallery
+wall has $|B(\beta,\alpha)|<1$ by the four-sector argument of
+Section~\ref{sec:trees}. Since $-B(\beta,\alpha)=\sum_j b_j\alpha_j$
+over $I$, it follows that $\alpha_i<1/\lambda_I$. Use the colors
+of $U$ computed in its own representation. Among the gallery walls
+with $\alpha_i>0$, group by color, value of $\alpha_i$, and which
+endpoint sees $\alpha$ negative.
+
+Each group contains at most one wall. Otherwise two different members
+$\alpha,\gamma$ have $|B(\alpha,\gamma)|\ge1$. A value at most $-1$
+is impossible by \eqref{eq:dihedral}, since 1 sees both positive
+and the specified endpoint sees both negative. If $B(\alpha,\gamma)
+\ge1$, interchange their names if needed so some chamber sees
+$\alpha$ negative and $\gamma$ positive. Such a chamber exists since
+the walls differ. Apply \eqref{eq:dihedral} to $\alpha,-\gamma$.
+The infinitely many roots $b_{j+1}'\alpha-b_j'\gamma$ obtained with
+recursion multiplier $2B(\alpha,\gamma)$ are positive by their
+$i$th coordinate, since $\alpha_i=\gamma_i>0$ and $b_{j+1}'>b_j'$.
+All are negative at that chamber, a contradiction.
+
+Let $k_I$ be the number of internal colors and $L_I$ the maximum,
+over coordinates, of the number of positive values up to $1/\lambda_I$
+in Lemma~\ref{lem:coordinate}. At most $2k_I L_I$ edges have nonzero
+$i$th coordinate. All other edges occur in at most $2k_I L_I+1$
+blocks whose reflections belong to $W_{I\setminus\{i\}}$, by
+Lemma~\ref{lem:height}. The endpoints of any block are at relative
+distance at most one, since
+otherwise its reflections would generate $U$ by the gallery argument
+of Lemma~\ref{lem:gates}. Counting also the exceptional edges gives
+\begin{equation}\label{eq:BI}
+ B_I=4k_I L_I+1 .
+\end{equation}
+Every quantity on the right is intrinsic to $W_I$.
+\end{proof}
+
+\subsection{Consistency and finiteness}
+For distinct $P,Q\in\calP$ and a chamber $x$ we claim
+\begin{equation}\label{eq:consistency}
+ \min\{d_I(p_P(x),\pi_P(Q)),\ d_I(p_Q(x),\pi_Q(P))\}\le B_I,
+\end{equation}
+using distance to a set in the indicated coordinates. Suppose both
+are larger. Choose ordinary fibers $A,B'$ of $P,Q$ respectively and
+let
+\[
+ a=p_A(x),\qquad b=p_{p_A(B')}(x),\qquad
+ c=p_{B'}(x),\qquad e=p_{p_{B'}(A)}(x).
+\]
+The inner gate images are residues by Lemma~\ref{lem:gates}. Thus
+$a,b$ and $c,e$ have relative distances greater than $B_I$ in their
+respective fibers.
+
+Every wall $V$ separating $a,b$ cuts $A$ and separates $x$ from
+all of $B'$. Indeed it cannot cut $p_A(B')$, since then $b$ would
+have the sign of $x$, as does $a$. The gates of $B'$ in $A$ retain
+its signs on $V$, proving the separation. Similarly every wall $H'$
+separating $c,e$ cuts $B'$ and separates $x$ from all of $A$.
+Orient both positively towards $x$. Then $x,a,c,b$ realize,
+respectively, $++,+-,-+,--$ for $(V,H')$. In particular for the
+last sign pair, $b\in A$ and is on the $B'$ side of $V$. Thus
+every such pair crosses. The reflections of the $H'$ generate $Q$
+by the gallery argument, and none belongs to $P$ since its wall
+misses $A$. At least one fails to commute with $P$, since
+otherwise $Q\le N_W(P)$, excluded in Lemma~\ref{lem:gates}. Apply
+Lemma~\ref{lem:external} to a reduced gallery from $a$ to $b$ in $A$.
+This contradicts its relative endpoint distance and proves
+\eqref{eq:consistency}.
+
+For any domain $P$ and domains $X,Y$ different from $P$, set
+\[
+ d_P^\pi(X,Y)=\diam(\pi_P(X)\cup\pi_P(Y)),\qquad \theta=B_I+3.
+\]
+Here and below a tagged point as projecting domain gives zero distance.
+We check the projection axioms (P0)--(P4) of \cite[Section~4]{BBFS}.
+Self-distances are at most one. Symmetry and the triangle inequality
+follow from nonemptiness and the diameter formula. For three distinct
+domains $P,Q,X$,
+\[
+ \min\{d_P^\pi(X,Q),d_Q^\pi(X,P)\}\le\theta .
+\]
+If neither projecting domain is a point, use $x\in R_X$ when $X$
+is parabolic and $x=X$ for a tagged chamber. Apply
+\eqref{eq:consistency} and allow one for the diameter of each of two
+sets. Finally fix $X,Y$ and representative chambers $x,y$ chosen in
+this way. If $d_P^\pi(X,Y)>\theta$, their gates have relative distance
+greater than one in $X_P$. Walls between the gates generate $P$ and
+are among the finitely many walls separating $x,y$. Thus only finitely
+many $P$ qualify. This argument applies to any chosen invariant
+subfamily $\calP$.
+
+\section{Summing over projections}\label{sec:sum}
+
+\subsection{Modification of the sets}
+We now apply Bestvina--Bromberg--Fujiwara--Sisto
+\cite[Theorem~4.1, Definition~4.11 and Lemmas~4.12--4.13]{BBFS}
+to the metric spaces $X_P$ and the tagged points with the projections
+just checked. There are equivariant nonempty modified sets
+$\pi'_P(X)$ whose union diameters we denote by $d_P(X,Y)$, satisfying
+\begin{align}
+ \pi'_P(X)&\subseteq N_\theta(\pi_P(X)),&
+ |d_P(X,Y)-d_P^\pi(X,Y)|&\le2\theta,\label{eq:modify}\\
+ d_P(X,Q)>t&\ \Longrightarrow\ \pi'_Q(X)=\pi'_Q(P),
+ & t&=11\theta .\label{eq:strong}
+\end{align}
+The implication is for pairwise distinct domains. Indeed the modified
+set is the union of old projections indexed by all possible penultimate
+domains in a maximal forcing sequence. This description makes the
+construction equivariant. Lemma~4.13 of \cite{BBFS} identifies the
+index sets and hence the actual sets in \eqref{eq:strong}. Equality
+of numerical projection distances alone would not suffice in the
+argument below. All new self-distances are at most $t$.
+
+\subsection{An invariant sum}
+We formulate the construction for a group $\Lambda$ preserving
+$\calP$, to use it again at finite index. Suppose we have functions
+$F_P:X_P\times X_P\to\R$, antisymmetric and equivariant as a family,
+with triangle error at most $D_0$ and
+\begin{equation}\label{eq:local}
+ |F_P(a,b)|\le A\,d_I(a,b).
+\end{equation}
+Triangle error means the absolute sum of the three values around an
+oriented triangle. Put $K=5t$ and
+$M_0=A(K+2\theta)+2D_0$.
+
+For every $\Lambda$-orbit of triples $(P,A_1,A_2)$ consisting of
+a domain and two \emph{ordered} modified projection sets in it, choose
+one representative and points $a_i\in A_i$ there. Assign the single
+number $F_P(a_1,a_2)$ at that representative to the entire orbit,
+writing it as $J_P(A_1,A_2)$. This value is realized by a pair in
+the sets at any translate by equivariance. No equivariant choice of
+individual points is required. Make the choices independently of
+the functions. For chambers $x,y$, write $A_1=\pi'_P(x)$,
+$A_2=\pi'_P(y)$, and put
+\[
+ H_P(x,y)=
+ \begin{cases}
+ \tfrac12\big(J_P(A_1,A_2)-J_P(A_2,A_1)\big),&d_P(x,y)>K,\\
+ 0,&d_P(x,y)\le K .
+ \end{cases}
+\]
+The sum $H(x,y)=\sum_{P\in\calP}H_P(x,y)$ is pointwise finite by
+\eqref{eq:modify} and finiteness for $d^\pi$. It is invariant,
+antisymmetric and linear in the family $(F_P)$. Moreover,
+\begin{equation}\label{eq:error}
+ |H_P(x,y)-F_P(p_P(x),p_P(y))|\le M_0 .
+\end{equation}
+In the active case each chosen endpoint is within $\theta$ of the
+original singleton by \eqref{eq:modify}, so two triangle errors
+and the two endpoint changes cost at most $2D_0+2A\theta$.
+In the inactive case the original distance is at most $K+2\theta$.
+
+\begin{lemma}[Six exceptional domains]\label{lem:six}
+For a triple $x,y,z$ of chambers at most six summands have nonzero
+triangle error. The homogenization of $w\mapsto H(o,wo)$ on
+$\Lambda$ is independent of the chamber $o$ and has defect at most
+\[
+ 12(D_0+3M_0).
+\]
+\end{lemma}
+\begin{proof}
+If two of the three modified sets in a domain coincide, the
+corresponding pair is inactive since its distance is at most $t$.
+The other two terms cancel exactly, including their cutoffs. Thus
+a contributing domain has three distinct sets and at least one
+pair at distance greater than $K$. Repeated chambers already give
+zero error.
+
+Fix the pair $x,y$ and consider domains satisfying these two conditions
+with $d_P(x,y)>K$. For two of them $P,Q$, at most one of $x,y,z$
+can satisfy $d_P(w,Q)>t$. Otherwise \eqref{eq:strong} identifies
+two modified sets in $Q$. At least one of $x,y$ must satisfy it by
+the triangle inequality. Its distance exceeds $K-t$ and the other
+two distances are at most $t$. At $Q$ the far endpoint is the opposite
+one, since \eqref{eq:strong} makes the first endpoint have distance
+at most $t$ from $P$ there.
+
+Orient $P\to Q$ if $x$ is far at $P$. This gives a tournament. Any
+three vertices contain a vertex with an incoming and an outgoing
+edge, as the three outdegrees sum to three and cannot all belong to
+$\{0,2\}$. For $R\to P\to Q$ we have $d_P(x,R),d_P(y,Q)\le t$,
+so $d_P(R,Q)>K-2t$. Yet $d_P(z,R),d_P(z,Q)\le t$, a contradiction.
+Thus each of the three pairs accounts for at most two domains.
+
+By \eqref{eq:error} the sum has triangle error at most
+$6(D_0+3M_0)$. Invariance gives the same defect bound before
+homogenization. Changing $o$ costs at most two triangle errors
+and two fixed endpoint terms by invariance, uniformly in the power.
+Homogenization gives the assertion.
+\end{proof}
+
+\section{Extension and arbitrary rank}\label{sec:extend}
+
+\subsection{Relative extension in finite rank}
+Let $S$ be finite and $U=W_I$ infinite irreducible.
+Use all conjugates of $U$ and $\Lambda=W$. Suppose $\psi\in\Qh(U)$
+vanishes on every proper standard parabolic of $U$. In the coordinates
+of $X_P$ take
+\[
+ F_P(a,b)=\psi(a^{-1}b).
+\]
+The simultaneous left changes of coordinates make this well defined
+and equivariant. Antisymmetry follows from homogeneity. Put
+$D_\psi=\Def(\psi)$. The triangle error is at most $D_\psi$, and
+spelling $a^{-1}b$ as $m>0$ proper factors gives
+$|F_P(a,b)|\le(m-1)D_\psi$. Thus \eqref{eq:local} holds with
+$A=D_0=D_\psi$. Lemma~\ref{lem:six} gives a linear homogeneous
+extension candidate $\Ext_I^0\psi$ of defect at most $A_I D_\psi$,
+where
+\begin{equation}\label{eq:AI}
+ A_I=12\big[1+3(K+2\theta+2)\big],\qquad
+ \theta=B_I+3,\qquad K=55\theta .
+\end{equation}
+
+For $w\in U$, the original projections of $1,w^n$ to any domain
+$P\ne U$ have diameter at most one by Lemma~\ref{lem:gates}, applied
+to the residue $U$. Indeed $P\subseteq U$ would imply equality by
+rank. All these terms are inactive after modification. The term at
+$U$ differs from $\psi(w^n)$ by the fixed bound \eqref{eq:error}.
+Dividing by $n$ proves exact restriction. In addition
+\begin{equation}\label{eq:vanish}
+ (\Ext_I^0\psi)|_{W_J}=0\qquad\text{if }I\not\subseteq J .
+\end{equation}
+In this case no conjugate of $U$ is contained in $W_J$, since internal
+standardization and Lemma~\ref{lem:normal} would give $I\subseteq J$.
+Thus every domain is inactive for pairs in the residue $W_J$.
+
+\subsection{Assembly and the ambient rank}
+Now let $I$ be any finite subset. Order the irreducible indefinite
+subsets $J_1,\ldots,J_s$ of $I$ by nondecreasing cardinality. For
+$\psi\in\Qh(U)$ start with $\Phi_0=0$ on $W$ and set
+\begin{equation}\label{eq:assembly}
+ \Phi_j=\Phi_{j-1}+\Ext_{J_j}^0
+ \left((\psi-\Phi_{j-1}|_U)|_{W_{J_j}}\right).
+\end{equation}
+To justify \eqref{eq:assembly}, suppose $\Phi_{j-1}$ agrees with
+$\psi$ on the subgroups treated so far. Then the residual vanishes
+on every proper standard parabolic of $W_{J_j}$. Such a parabolic splits into previously treated
+indefinite factors and semidefinite factors. All homogeneous
+quasimorphisms vanish on the latter by Lemma~\ref{lem:semi}, and
+values add on commuting factors. Equation~\eqref{eq:vanish} ensures
+that the new term vanishes on every previously treated subgroup.
+Thus $\Phi_s$ agrees with $\psi$ on each factor of $U$ and hence on
+$U$. Adding $D_\psi$ to the defect of each partial sum and using
+\eqref{eq:AI} bounds the next such quantity by $1+A_{J_j}$ times
+the preceding one. We may take
+\begin{equation}\label{eq:C}
+ C(I)=\max\left\{1,\ \prod_{j=1}^s(1+A_{J_j})-1\right\}.
+\end{equation}
+All ingredients of this bound refer only to the diagrams on subsets
+of $I$.
+
+For arbitrary $S$ take the directed set of finite $F$ with
+$I\subseteq F\subseteq S$. Fix one ultrafilter containing every
+tail, which exists by the finite intersection property. For each
+$F$ fix the linear operator just constructed with target $\Qh(W_F)$.
+For a fixed $w\in W$ evaluation at $w$ is defined on a tail, and
+there bounded in absolute value by $C(I)D_\psi\ell(w)$ by spelling
+$w$ in involutions. Use zero elsewhere and take the real ultralimit.
+Using the same ultrafilter and operators for all $w,\psi$ preserves
+linearity. Each homogeneity, defect and restriction test involves
+finitely many words and holds on a tail, so the limit gives the
+claimed operator even for uncountable $S$. Conjugation transports
+it to arbitrary finite-rank parabolics.
+
+For a real finite chain in $U$ apply \eqref{eq:bavard} to each
+witness on $U$ and its extension. A positive defect cannot become
+zero on extension, by restriction. This gives the first inequality
+of \eqref{eq:distortion}, and functoriality gives the second.
+
+\subsection{Bounded cohomology}
+For any Coxeter group $G$ one has $H^2(G;\R)=0$ for trivial real
+coefficients. Indeed, in a central extension by $\R$ every simple
+generator has a unique involutive lift, by adjusting its square
+using unique divisibility by two. For a pair of lifts $\hat s,\hat t$
+with $m_{st}<\infty$, the element $(\hat s\hat t)^{m_{st}}$ is
+central and conjugation by $\hat s$ inverts it. Thus it is trivial.
+The lifts satisfy the presentation and split the extension. To see
+the cocycle statement directly, a normalized real cocycle $\omega$
+defines the product
+$(a,g)(b,h)=(a+b+\omega(g,h),gh)$ on $\R\times G$. A splitting
+$g\mapsto(-f(g),g)$ gives $\omega(g,h)=f(g)+f(h)-f(gh)$.
+Normalization only subtracts a constant coboundary.
+
+In particular every bounded 2-cocycle is an ordinary coboundary
+$\delta f$ of a quasimorphism. Homogenizing $f$ changes the cocycle
+by a bounded coboundary. Conversely, if $\delta\phi$ for homogeneous
+$\phi$ is a bounded coboundary, $\phi$ differs from a homomorphism
+by a bounded function. There are no nonzero real homomorphisms
+and a bounded homogeneous function vanishes. Thus the natural map
+$\phi\mapsto[\delta\phi]$ identifies $\Qh(G)$ with $H_b^2(G;\R)$.
+For the quotient norm,
+\[
+ \|[\delta\phi]\|_\infty\le\Def(\phi)\le 2\|[\delta\phi]\|_\infty .
+\]
+Indeed for the second inequality take representatives $\delta(\phi+f)$
+with $f$ bounded and homogenize. The identification commutes with
+restriction, so $\Ext_I$ gives a bounded linear section there as well.
+This proves Theorem~\ref{thm:C}.
+
+\begin{corollary}\label{cor:coh}
+For any Coxeter system $H_b^2(W;\R)\ne0$ if and only if some finite
+irreducible subdiagram is indefinite. In that case this space is
+infinite dimensional.
+\end{corollary}
+\begin{proof}
+For such a subdiagram the finite-rank group is irreducible,
+nonspherical and nonaffine. Caprace and Fujiwara
+\cite[Theorem~1.1]{CapF} give infinitely many linearly independent
+quasimorphisms modulo bounded functions and homomorphisms. Indeed
+the group acts Weyl-transitively on its own thin building, where
+the Weyl distance of $x,y$ is $x^{-1}y$. Homogenization identifies
+the quotient with $\Qh$ here, and the section injects it into the
+ambient space. If there is no such subdiagram, every finite-rank
+standard parabolic is a product of semidefinite factors.
+Every homogeneous quasimorphism restricts to zero on each such
+subgroup by Lemma~\ref{lem:semi}, and they cover $W$.
+\end{proof}
+
+\subsection{Positivity without rank assumptions}
+A finite chain in an arbitrary parabolic is carried, after conjugation,
+by a finite-rank standard subgroup of it. Apply \eqref{eq:distortion}
+from that subgroup both to the parabolic and to $W$. Thus positivity
+is equivalent in all three groups, and for integral chains the test
+of Theorem~\ref{thm:A} in any such finite diagram gives the answer.
+For elements the zero case still has bounded reflection lengths of
+powers, and positive $\scl$ still implies positive $\stl,\srl$.
+
+For one connected example without a gap, take disjoint cycles
+$C_{2m+1}$ for $m=2,3,\ldots$ and join a designated vertex of each
+to the designated vertex of the next by one edge. Give every edge
+label $\infty$ and every other pair label 2. This diagram is locally
+finite. Killing the generators outside a given cycle is a retraction,
+so inclusion and retraction preserve both $\scl$ and $\stl$ there.
+Theorem~\ref{thm:B} gives elements with both lengths positive and
+tending to zero in this single group. Local finiteness here concerns
+the graph.
+
+\section{Finite-index subgroups}\label{sec:virtual}
+
+Let $\Gamma\le W$ have finite index with $0<d<\infty$. In this
+section the zero test uses conjugacy under $\Gamma$, and the affine
+components must be retained. For example the translation subgroup
+of an infinite dihedral group is infinite cyclic, so a generator
+has infinite intrinsic $\scl$ and zero ambient $\scl$.
+
+\subsection{The corrected test}
+Set $K_0=H\cap\core_W(\Gamma)$, where the core is the intersection
+of all conjugates of $\Gamma$. This is normal, torsion-free and of
+finite index. For each irreducible affine parabolic $P$, transport
+the kernel in Lemma~\ref{lem:semi} to $T_P\lhd P$. This is well
+defined by Lemma~\ref{lem:normal}, since the perpendicular factor
+acts trivially. Set $T_P^0=T_P\cap K_0$. Fix a common positive
+multiple $N$ of the exponent of $W/K_0$ and the indices $[P:T_P]$
+over the finitely many affine standard types.
+
+For $c=\sum_i g_i$ in $\Gamma$ first split each $g_i$ in
+$\Pc_W(g_i)$ and take the $N$th power of each component.
+The resulting factors all lie in $K_0$, finite-order factors are
+trivial and affine factors belong to the corresponding $T_P^0$.
+For $\phi\in\Qh(\Gamma)$ the sum of its values on these powered
+factors is $N\phi(c)$, since they commute within each term.
+
+For the indefinite terms use the test of Theorem~\ref{thm:A} on
+these powers with all conjugators restricted to $\Gamma$. For
+the affine terms choose a representative $P$ of each $\Gamma$-orbit
+of irreducible affine parabolics. Transport the terms in the orbit
+to $T_P^0$ by $\Gamma$-conjugacy and sum to $v_P$ in additive
+coordinates. Using $N_W(P)=P\times P^\perp$, put
+\[
+ L_P=\operatorname{pr}_P N_\Gamma(P),\qquad F_P=L_P/T_P^0 .
+\]
+Here $T_P^0$ is normal of finite index in $L_P$, and the finite
+group $F_P$ acts by conjugation on the lattice $T_P^0$. The additional
+test is the vanishing, for each orbit, of the unnormalized Reynolds sum
+\begin{equation}\label{eq:reynolds}
+ \mathcal R_P(v_P)=\sum_{\sigma\in F_P}\sigma v_P .
+\end{equation}
+Changing the transport of any summand acts on it by an element of
+$F_P$, so the result is independent of these choices.
+
+\begin{theorem}\label{thm:finite}
+For an integral chain in $\Gamma$, $\scl_\Gamma(c)=0$ precisely
+when every indefinite class sum and every sum \eqref{eq:reynolds}
+vanishes. There is a constant $c_\Gamma>0$ bounding all finite
+positive values from below.
+\end{theorem}
+\begin{proof}
+For a retained indefinite class align powers by $\Gamma$-conjugators
+as in Section~\ref{sec:collect}. The aligned terms already belong
+to $K_0$ by normality. In their common closure $P$ they belong to
+the centralizer in $K_0\cap P$ of a common power. This is infinite
+cyclic by Lemma~\ref{lem:recovery}, since it is a subgroup of the
+cyclic centralizer there and contains the common power. Thus their
+coefficients with respect to its generator are integers. Its generator
+belongs to $\Gamma$ and has closure $P$. A zero class sum kills all
+homogeneous evaluations. The discarded achiral terms also vanish.
+
+The restriction of a homogeneous quasimorphism of $\Gamma$ to
+$T_P^0$ is an $F_P$-invariant homomorphism. Indeed each action is
+realized by a normalizer in $\Gamma$, with the perpendicular part
+acting trivially. Hence \eqref{eq:reynolds} equal to zero kills
+the evaluation on $v_P$. If both tests vanish then all homogeneous
+evaluations vanish. This includes real characters, so the chain is
+a real boundary, and \eqref{eq:bavard} gives zero.
+
+Suppose first that an indefinite class survives. Select maximum
+rank and then maximum period as before, now using $\Lambda=\Gamma$
+for all pattern translates. The comparison gives exactly the required
+$\Gamma$-conjugacies. No affine term can contain such a pattern on
+its axis in any color. The recovered indefinite parabolic would be
+contained in an affine one, impossible by internal standardization
+and positive semidefiniteness of each restricted form. Bounded
+orbits give zero. Thus the detector has defect at most $6\kappa$
+and absolute value at least $1/(N(d+2))$ on $c$.
+
+It remains to detect a nonzero \eqref{eq:reynolds} when all indefinite
+classes cancel. Fix a basis of $T_P^0$ and compose $\mathcal R_P$
+with a coordinate nonzero on $\mathcal R_P(v_P)$ to obtain an
+invariant character $\lambda:T_P^0\to\Z$ with $|\lambda(v_P)|\ge1$.
+By \eqref{eq:transfer}, composing transfer from $L_P$ to $T_P^0$
+with $\lambda$ and dividing by $[L_P:T_P^0]$ gives a real character
+$\chi$ of $L_P$ extending $\lambda$.
+
+Apply Sections~\ref{sec:gates} and~\ref{sec:sum} with
+$\Lambda=\Gamma$ and just the orbit of $P=gW_Ig^{-1}$. The argument
+for \eqref{eq:BI} includes affine type, where the positive vector
+$v$ is a null vector. Equation~\eqref{eq:dirichlet} then shows
+that every proper coordinate restriction is positive definite,
+by connectivity. Thus all proper standard parabolics of $W_I$
+are finite, and $Y_I$ is finite. Identify the chosen fiber $Pg$
+with $P$ using origin $g$ and the transported generating alphabet.
+An element of $N_\Gamma(P)$ acts on the identified coordinates by
+left multiplication by its projection in $L_P$, since the perpendicular
+factor merely changes the fiber.
+
+Choose representatives $r$ of the finitely many left $L_P$-orbits
+in $P$ and define $f(lr)=\chi(l)$ for $l\in L_P$. Then
+$f(lx)=\chi(l)+f(x)$. Its increments under right multiplication
+by the finite relative alphabet are bounded, since they depend
+only on the representative and the letter. Let $A$ be a Lipschitz
+constant. The difference $f(y)-f(x)$ is invariant under the
+projected stabilizer and so transports consistently to all domains
+in the orbit. These functions have zero triangle error. By
+Lemma~\ref{lem:six} the resulting homogeneous detector has defect
+at most
+\begin{equation}\label{eq:affdefect}
+ 36A(K+2\theta),
+\end{equation}
+where $K=55\theta$ is the cutoff for this type.
+
+On $T_P^0$ the detector equals $\lambda$. Indeed use $g$ as base
+chamber. The difference on the chosen domain for $u^n\in T_P^0$
+is $n\chi(u)$ before the bounded error \eqref{eq:error}, and all
+other domains are inactive by Lemma~\ref{lem:gates}. For a term
+in a different affine orbit use a base chamber in its own fiber,
+permitted by Lemma~\ref{lem:six}. No member of the selected orbit
+can lie in its stabilizer, since an irreducible affine parabolic
+has only finite proper parabolics. Thus every projection is inactive
+and this term contributes zero. By conjugacy invariance and the
+indefinite cancellations the detector evaluates to $\lambda(v_P)/N$
+on $c$.
+
+There are finitely many $\Gamma$-orbits to consider, since each
+$W$-orbit splits into at most $[W:\Gamma]$ of them. In each there
+are finitely many preselected coordinate characters. Let $D_*$ be
+the maximum of 1 and all the bounds \eqref{eq:affdefect} for these
+choices. On real boundaries \eqref{eq:easy} now gives the positive
+lower bound
+\[
+ c_\Gamma=\min\left\{
+    \frac{1}{12\kappa N(d+2)},\ \frac{1}{2ND_*}\right\}.
+\]
+A chain outside the real boundaries has infinite $\scl$, as stipulated
+in Section~\ref{sec:lengths}. This proves both claims.
+\end{proof}
+
+\subsection{A normal subgroup detecting every element}
+\begin{corollary}\label{cor:virtual}
+There exists a finite-index normal subgroup $\Gamma_0\lhd W$ on
+which every nonidentity element has a nonzero homogeneous
+quasimorphism evaluation.
+\end{corollary}
+\begin{proof}
+Use the kernel $\Gamma_0$ of reduction modulo $3^jR$ for $j$
+sufficiently large. This lies in $H$. For each standard irreducible
+affine factor with matrix $G=2B$ on its span, the finitely many
+matrices $Gu$ of Lemma~\ref{lem:semi} unequal to $G$ stay unequal
+modulo $3^jR$ for large $j$. Choose one $j$ for all standard affine
+types. The perpendicular factor acts trivially on the span. Therefore
+every normalizer in $\Gamma_0$ of such a factor projects into its
+translation subgroup. This holds on conjugates by normality, so
+the action in \eqref{eq:reynolds} is trivial for $\Gamma_0$.
+
+For an infinite-order indefinite component, a conjugator in $\Gamma_0$
+reversing a nonzero power normalizes its closure $P$ by
+Lemma~\ref{lem:normal}. Standardize $P$ by conjugation. Write the
+conjugator as $u t$ in $P\times P^\perp$. A further power of the
+component lies in $H$ and translates on a color tree. The conjugator
+preserves the color, reverses the axis, and its square fixes every
+axis edge. Hence $u^2$ centralizes the extreme labels of a recovery
+segment, since $t$ commutes with $P$. Lemma~\ref{lem:central} makes
+$u^2$, and thus $u$, of finite order. But $u$ acts as the identity
+modulo $3R$ on its own faithful span since $t$ acts trivially there.
+The proof of Lemma~\ref{lem:congruence} over the ambient ring gives
+$u=1$, impossible for reversal.
+
+Finally $\Gamma_0$ is torsion-free. A nonidentity element has at
+least one infinite component. Different such factors are never
+conjugate, so no two cancel in either test and a nonzero translation
+survives its Reynolds sum. The detectors of Theorem~\ref{thm:finite}
+give the assertion, allowing a real character.
+\end{proof}
+
+\section{A label-independent gap for triangle groups}\label{sec:triangles}
+
+Theorem~\ref{thm:finite} and Corollary~\ref{cor:virtual} establish
+the finite-index assertions of Theorem~\ref{thm:D}. We now prove
+the independent assertion for triangle groups.
+Chen and Heuer \cite[Theorem~A and Section~2.3]{CHorb} treat
+elements in compact hyperbolic 2-orbifolds with cone singularities,
+including a separate analysis for the sphere with three cone points.
+Here we work with mirrors and arbitrary integral chains in the full
+reflection group. We adapt the discounted path construction of
+Calegari and Fujiwara \cite{CF}. All geometric constants will be
+independent of the triangle.
+
+\subsection{The reflection action}
+A reducible rank-three system has only semidefinite factors, since
+each factor has rank at most two. The same zero conclusion holds
+in spherical and affine type. In the remaining case, with labels
+$p,q,r$, there is a hyperbolic triangle of angles
+$\alpha=\pi/p,\beta=\pi/q,\gamma=\pi/r$, allowing zero angles.
+Indeed $B$ has nonnegative principal minors of size at most two.
+Its determinant is
+\[
+ -4\cos\frac{\alpha+\beta+\gamma}{2}
+    \cos\frac{\alpha+\beta-\gamma}{2}
+    \cos\frac{\alpha-\beta+\gamma}{2}
+    \cos\frac{-\alpha+\beta+\gamma}{2}.
+\]
+Thus indefiniteness gives $\alpha+\beta+\gamma<\pi$.
+We use curvature $-1$. See Nugent and Voight \cite[Sections~1--2]{NV}
+for triangle group conventions.
+
+Here are details of the tessellation. Glue copies of the triangle
+indexed by $w\in W$ across side $s$ to the copy indexed by $ws$,
+leaving ideal vertices out. Reflection in the sides gives a developing
+map to $\Hyp$ by the presentation. This is a local isometry away
+from vertices, and also at a vertex of angle $\pi/m$, since the two
+incident generators have dihedral subgroup of order $2m$. Indeed
+the incident copies form the corresponding coset and their link
+is the alternating cycle of length $2m$. At each ideal vertex choose
+a small horoball sector disjoint from the other sectors and from the
+opposite side. In coordinates taking the vertex to infinity the
+sector is a vertical strip above a horizontal line. The alternating
+infinite dihedral subgroup glues these strips to full horoballs.
+The resulting surface is complete. Depth into these horoballs,
+extended by zero outside, is 1-Lipschitz, so a Cauchy sequence has
+bounded depth. Up to the isometric action of $W$ this region lies
+in a compact truncated triangle. It therefore has a uniform positive
+radius of local hyperbolic charts, by compactness, and a Cauchy tail
+converges in such a chart. A local isometry from a connected complete
+surface to $\Hyp$ is a covering, by extending geodesic lifts and
+lifting radial segments in disks. Since $\Hyp$ is simply connected,
+the developing map is an isometry. In particular the action is
+faithful, discrete and properly discontinuous.
+
+The orientation-preserving subgroup $W^+$ has quotient the double
+of the triangle, a sphere with three marked points (cones or cusps),
+at most one of cone order two. Elliptic isometries in the group
+have finite order by discreteness. Parabolic isometries of $\Hyp$
+are peripheral here. In fact their displacement tends to zero along
+a ray to their fixed point, as seen by putting that point at infinity.
+If the ray returned infinitely often to the compact truncated part
+of the quotient, bring the corresponding points into a fixed compact
+set upstairs. Proper discontinuity gives only finitely many conjugates
+moving points of this set by at most one. A subsequence would give a
+fixed conjugate fixing a limit point in $\Hyp$, impossible. A tail
+of the ray thus lies in a single lifted cusp and has its ideal point
+as endpoint. The stabilizer of that ideal point preserves the chosen
+horoball, since distinct lifted horoballs have disjoint interiors.
+It is the infinite dihedral group of the strips, by simple transitivity
+on chambers and the strip construction. A parabolic translation is
+therefore reversed by a mirror. These terms vanish on homogeneous
+quasimorphisms. The remaining infinite-order isometries are axial,
+either hyperbolic translations or glide reflections.
+
+\subsection{A lower bound on translation lengths}
+For the systole of triangle groups see Philippe \cite{Phi}. We include
+a weaker bound with an elementary proof that also covers cusps.
+
+\begin{lemma}\label{lem:systole}
+A hyperbolic translation in $W^+$ has length at least $1/10$.
+Every axial isometry in $W$ has length at least $1/20$.
+\end{lemma}
+\begin{proof}
+Suppose an axis of a translation of length $a<1/10$ meets a distinct
+$W^+$-translate of itself. Move the intersection to $i$ in the upper
+half-plane. Positive-trace lifts $A,B$ of the two translations in
+$\mathrm{SL}_2(\R)$ are orthogonal conjugates of
+$\operatorname{diag}(e^{a/2},e^{-a/2})$. Their operator norm distances
+from the identity are less than $1/10$, since
+$e^{1/20}\le(1-1/20)^{-1}$. Set $B_0=B$, $B_{j+1}=[A,B_j]$. The
+identity
+$[A,B_j]-1=(AB_j-B_jA)A^{-1}B_j^{-1}$ gives inductively
+\[
+ \|B_{j+1}-1\|\le
+ \frac{2\|A-1\|\|B_j-1\|}{(1-1/10)^2}.
+\]
+Thus $B_j\to1$. If $[A,B_j]$ commutes with $A$, then
+$B_j A^{-1}B_j^{-1}=A^{-1}[A,B_j]$ is hyperbolic with the same axis
+as $A$. So $B_j$ preserves that axis. It cannot exchange its ends,
+since an orientation-preserving exchange is a half-turn of trace
+zero, excluded by the norm bound. Thus $B_j$ commutes with $A$.
+By backward induction discreteness would force $B$ to commute with
+$A$, contradicting the distinct axes.
+
+Consequently the axis modulo its full stabilizer in $W^+$ embeds
+in the underlying quotient. The map is injective by nonintersection
+and its domain is compact since it admits a nonzero translation.
+Any cone point hit would have its local rotation preserving the
+line, hence must be of order two and give an endpoint of the
+quotient interval. An interval has two distinct endpoints, impossible
+here. A circle avoids the three marked points. By separation on
+the sphere, one complementary disk contains at most one marked point.
+The circle thus has trivial or peripheral monodromy, elliptic or
+parabolic in the latter case. Yet its lift along the axis has
+nonzero translation monodromy. This contradiction proves the first
+bound. Squaring a glide doubles its translation length and proves
+the second.
+\end{proof}
+
+\subsection{Discounted paths}
+Fix a directed geodesic segment $\sigma$ of length $T\ge4096/20$.
+For a piecewise geodesic path one may mark directed $W$-translates
+of $\sigma$ with disjoint interiors in the path parameter. Its cost
+is length minus the number of marks. Let $\rho(x,y)$ be the infimum
+of costs over paths and markings from $x$ to $y$. It is nonnegative,
+invariant, at most the ordinary distance and satisfies the directed
+triangle inequality by concatenation. In particular it is 1-Lipschitz
+in either endpoint.
+
+\begin{lemma}\label{lem:discount}
+The function $f(x,y)=\rho(y,x)-\rho(x,y)$ has triangle error at
+most 105. On a marked path between distinct endpoints within
+$\epsilon<1$ of the infimum, each marked segment lies within 15 of
+the complete line through the endpoints and projects forward onto
+that line oriented from start to finish.
+\end{lemma}
+\begin{proof}
+Replace a subarc of length $s$ and endpoint distance $b$ by its
+chord. This loses at most $s/T$ internal marks and at most two
+straddling marks, so
+\[
+ s\le b+s/T+2+\epsilon\le b+s/2+3,\qquad s\le2b+6 .
+\]
+Use Fermi coordinates about the complete line, with metric
+$dr^2+\cosh^2 r\,dt^2$. An excursion outside $|r|\le3$ has endpoints
+at distance at most $6+s/8$, since its foot coordinate varies by
+at most $s/\cosh 3$ and $\cosh 3>8$. Therefore $s\le24$, and
+$|r|\le3+12=15$ throughout. Every chord point is within 15 of the
+path by continuity of the foot coordinate. Cutting at such a nearby
+point loses at most one mark. By the endpoint bounds and passage
+to the infimum, for $z\in[x,y]$,
+\[
+ 0\le\rho(x,z)+\rho(z,y)-\rho(x,y)\le31 .
+\]
+The splitting error for $f$ is thus at most 31 in absolute value.
+
+For a triangle of side lengths $u+v,u+w,v+w$ take the three points
+cutting the sides into these indicated lengths from their common
+vertices. The two points at distance $u$ from the first vertex
+have mutual distance $b$ satisfying, by the hyperbolic cosine law,
+\[
+ \cosh b-1=
+ \frac{2\sinh^2 u\,\sinh v\,\sinh w}{\sinh(u+v)\sinh(u+w)}
+ \le 2 .
+\]
+Indeed $\sinh(u+v)\ge\sinh u\,\sinh v$, and similarly for $w$.
+Degeneracies follow by continuity. Thus each pair of cut points is
+within 2. Split the oriented sum at these points and cancel at the
+vertices, using that $f$ is 2-Lipschitz in either endpoint. The total
+error is at most $3(31+4)=105$.
+
+Finally an arc with equal foot coordinates at its ends has length
+at most $2\cdot30+6=66$. The foot coordinate on a geodesic segment
+is strictly monotone or constant, since its level sets are disjoint
+perpendicular geodesics. A constant marked segment is too long.
+If a mark projected backwards and its starting coordinate were at
+most the final coordinate of the path, that starting coordinate would
+be reached again after the mark. Otherwise the final coordinate
+was reached before the mark. Either case puts the mark inside an arc
+of length at most 66, whereas $T>66$.
+\end{proof}
+
+The homogenization of $w\mapsto f(o,wo)$ has defect at most 210,
+and is independent of $o$ by endpoint Lipschitz bounds.
+
+\subsection{Long overlaps, including glides}
+\begin{lemma}\label{lem:axial}
+Let $a,b\in W$ be axial with lengths $p\ge q>0$. If a segment of
+length $4096p$ on the axis of $a$ lies within 15 of the complete
+axis of $b$, the axes coincide.
+\end{lemma}
+\begin{proof}
+Parametrize the first axis by signed arclength with origin at the
+segment midpoint $o$. The signed hyperbolic sine $F(s)$ of distance
+to the second axis satisfies $F''=F$. In the hyperboloid model it
+is the Lorentz inner product of the unit-speed geodesic with a fixed
+unit spacelike normal. Put $L=2048p$. For $|s|\le10p$ interpolation
+between the endpoints gives
+\[
+ \begin{aligned}
+ |F(s)|&\le\sinh(15)\,
+  \frac{\sinh(L-s)+\sinh(L+s)}{\sinh(2L)}
+  =\sinh(15)\frac{\cosh s}{\cosh L}\\
+ &\le 2e^{-(2048-10)p}\sinh(15)<2^{-75}.
+ \end{aligned}
+\]
+Here $(2048-10)p>90$ by Lemma~\ref{lem:systole}. Distance itself
+is therefore at most $\delta=2^{-75}$ in this middle interval.
+
+Orient the first axis by $a$ and the second to make projection
+increasing. A constant projection is impossible since the middle
+interval has length $20p>2\delta$. Let the signed step of $b$ be
+$\eta q$, $\eta\in\{1,-1\}$. For two points of the first axis
+separated by the predicted step $\pm\eta q$ in the middle interval,
+the signed separation of their feet differs from this step by
+at most $2\delta$, by monotonicity and the triangle inequality.
+The actual $b^{\pm1}$ takes the first foot exactly that signed step
+along the second axis. Allowing $\delta$ at both ends, its move on
+the first point differs from the predicted point by at most
+$4\delta$. This estimate uses only its action on the axis, so
+includes a glide. Steps of $a^{\pm1}$ on the first axis are exact.
+Earlier errors persist without enlargement under isometries.
+
+Let $h=[a,b]$. The predicted total displacements of $h$ and
+$[a^2,h]$ vanish. A commutator loop for $h$ or $h^{-1}$ stays
+within $p+q$ of its start, and the two outside powers shift a loop
+by at most $2p$. Thus all predicted positions starting at $o$ are
+within $4p$ of $o$. Counting the two and four $b$-steps respectively
+gives
+\[
+ d(o,ho)\le8\delta,\qquad d(o,[a^2,h]o)\le16\delta .
+\]
+Both words preserve plane orientation and neither is hyperbolic by
+Lemma~\ref{lem:systole}.
+
+If $h$ is nontrivial elliptic, its center and the center of
+$a^2 h a^{-2}$ are distinct, since $a^2$ is hyperbolic. Put them at
+$i,t^2 i$ in the upper half-plane, $t>1$. The rotations have the same
+angle $\xi$. Conjugating the rotation matrix with diagonal entries
+$\cos(\xi/2)$ and off-diagonal entries $\pm\sin(\xi/2)$ by
+$\operatorname{diag}(t,t^{-1})$ and multiplying by its original
+inverse gives trace
+\[
+ 2+\sin^2(\xi/2)(t-t^{-1})^2>2 .
+\]
+This would make $[a^2,h]$ hyperbolic. If $h$ is parabolic, it cannot
+share a fixed point with $a^2$. Otherwise in coordinates with that
+point at infinity conjugating a horocyclic translation by powers
+of a dilation gives nontrivial translations tending to the identity.
+Write $h(z)=z+u$ and take a determinant-one lift of $a^2$ with
+lower-left entry $c\ne0$. Multiplication gives commutator trace
+$2+c^2u^2>2$, again impossible. Thus $h=1$. Commuting axial
+isometries preserve each other's unique axes, so the axes coincide.
+\end{proof}
+
+\subsection{The chain estimate}
+The end-preserving stabilizer of an axial line maps by signed
+displacement to a discrete subgroup of $\R$. Indeed the pointwise
+kernel has order at most two, and isometries above a compact
+displacement interval form a compact set, as seen in Fermi
+coordinates. A nontrivial kernel element is reflection in the line
+and commutes with all end-preserving motions on it. Lift the least
+positive displacement to a group element $a$. Every axial element
+on the line is a power of $a$ times a kernel element. Two axial
+elements have conjugate nonzero powers up to sign exactly when
+their axes are in the same $W$-orbit, since squaring removes the
+kernel. An end exchange reverses a square.
+
+Discard the lines admitting end exchanges, as well as elliptics
+and peripheral terms. For each remaining orbit choose a line,
+transport the terms there and collect their signed integer powers
+of the lift. The possible kernel factor has zero homogeneous value.
+If all totals vanish, \eqref{eq:bavard} gives zero. Equivalently,
+on common even multiples one can kill the finite kernels, rearrange
+the powers on each line and write reversed powers as commutators,
+as in Section~\ref{sec:collect}. Otherwise orient
+the surviving lifts to give positive coefficients and choose one
+of maximal translation length $p$, say $a$. Take as $\sigma$ a
+forward segment of length $4096p$ on its axis.
+
+A marked translate on an almost minimizing path along endpoints
+of any other surviving axis, in either direction, would identify
+its orbit with that of the chosen axis by Lemmas~\ref{lem:discount}
+and~\ref{lem:axial} applied to the conjugate of $a$. A mark on an almost minimizing path between points of the chosen
+axis in reverse order would, by the same lemmas and the forward
+projection condition, give an end exchange.
+Thus on all these forbidden paths the cost infimum equals ordinary
+distance, by taking $\epsilon$ arbitrarily small. On the forward
+geodesic from the initial point of $\sigma$ to its $a^n$-image
+there are at least $\lfloor n/4096\rfloor$ disjoint marks, using
+translates by $a^{4096j}$. The homogenized value is therefore at
+least $1/4096$ on $a$ and zero on the other surviving lifts. The
+integral coefficient is at least one. With defect at most 210 this
+gives
+\[
+ \scl_W(c)\ge\frac{1}{2\cdot210\cdot4096}
+     =\frac{1}{1{,}720{,}320}.
+\]
+This completes Theorem~\ref{thm:D}. For a positive element value
+of $\stl$ or $\srl$ the lower bound doubles by Theorem~\ref{thm:A}.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item Is $\srl(w)$ always rational \cite[Question~1.18]{FFLM}?
+Jaspars \cite[Theorem~1.1]{Jas} proves rationality for virtually
+free Coxeter groups. Avery and Chen \cite[Theorem~B]{AC} prove it
+for stable torsion length in free products of finite groups. In a
+free product of copies of $C_2$ every nonidentity torsion element
+is a reflection, by cyclic reduction.
+\item Is there one positive element gap for $\srl$ independent of
+rank and labels? In \eqref{eq:deletion} the torsion factors are
+conjugate to products of commuting letters. Their reflection lengths
+can grow with the rank.
+\item Does restriction of homogeneous quasimorphisms admit a bounded
+linear section for every infinite-rank parabolic source? The
+ultrafilter in Section~\ref{sec:extend} keeps the source fixed.
+The constants in \eqref{eq:C} give no uniform control for an
+exhaustion of the source.
+\end{enumerate}
+
+\subsection*{Computations and use of AI}
+The accompanying program \texttt{verify\_certificates.py} checks
+finite examples using exact arithmetic. The proofs of the bounds
+above are independent of these computations. OpenAI's Codex was used
+to develop and check mathematical arguments, draft the manuscript
+and prepare the program. The author takes responsibility for the
+contents.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AC}
+C.~I. Avery and L.~Chen,
+\emph{Stable torsion length},
+\arxiv{2103.14116v2} (2022).
+
+\bibitem{BBF}
+M.~Bestvina, K.~Bromberg and K.~Fujiwara,
+\emph{Stable commutator length on mapping class groups},
+\arxiv{1306.2394v1} (2013).
+
+\bibitem{BBFS}
+M.~Bestvina, K.~Bromberg, K.~Fujiwara and A.~Sisto,
+\emph{Acylindrical actions on projection complexes},
+\arxiv{1711.08722v1} (2017).
+
+\bibitem{BGKM}
+M.~Brandenbursky, \'S.~R. Gal, J.~K\k{e}dra and M.~Marcinkowski,
+\emph{The cancelation norm and the geometry of biinvariant word metrics},
+\arxiv{1310.2921v3} (2023).
+
+\bibitem{Cal}
+D.~Calegari, \emph{scl}, MSJ Memoirs, vol.~20,
+Mathematical Society of Japan, Tokyo, 2009.
+
+\bibitem{CF}
+D.~Calegari and K.~Fujiwara,
+\emph{Stable commutator length in word-hyperbolic groups},
+\arxiv{math/0611889v4} (2009).
+
+\bibitem{CapF}
+P.-E. Caprace and K.~Fujiwara,
+\emph{Rank one isometries of buildings and quasi-morphisms of
+Kac--Moody groups}, \arxiv{0809.0470v3} (2009).
+
+\bibitem{CM}
+P.-E. Caprace and T.~Marquis,
+\emph{Open subgroups of locally compact Kac--Moody groups},
+\arxiv{1108.4934v2} (2012).
+
+\bibitem{CCTmodel}
+C.~H. Cashen, M.~Chu and J.~Tao,
+\emph{Hyperbolic models and stability recognition for Coxeter groups},
+\arxiv{2608.17036v2} (2026).
+
+\bibitem{CCThhg}
+C.~H. Cashen, M.~Chu and J.~Tao,
+\emph{Hierarchical hyperbolicity of Coxeter groups},
+\arxiv{2611.17426v1} (2026).
+
+\bibitem{CHgraph}
+L.~Chen and N.~Heuer,
+\emph{Spectral gap of scl in graphs of groups and 3-manifolds},
+\arxiv{1910.14146v3} (2024).
+
+\bibitem{CH}
+L.~Chen and N.~Heuer,
+\emph{Stable commutator length in right-angled Artin and Coxeter groups},
+\arxiv{2012.04088v3} (2022).
+
+\bibitem{CHorb}
+L.~Chen and N.~Heuer,
+\emph{Uniform spectral gap of scl in 2-orbifolds},
+\arxiv{2604.21059v2} (2026).
+
+\bibitem{CFL}
+M.~Clay, M.~Forester and J.~Louwsma,
+\emph{Stable commutator length in Baumslag--Solitar groups and
+quasimorphisms for tree actions}, \arxiv{1310.3861v2} (2014).
+
+\bibitem{FFLM}
+F.~Fournier-Facio, M.~Lotz and T.~Marquis,
+\emph{Stable reflection length in Coxeter groups},
+\arxiv{2504.00229v1} (2025).
+
+\bibitem{Heu}
+N.~Heuer,
+\emph{Gaps in scl for amalgamated free products and RAAGs},
+\arxiv{1802.01107v3} (2018).
+
+\bibitem{HO}
+M.~Hull and D.~Osin,
+\emph{Induced quasi-cocycles on groups with hyperbolically embedded
+subgroups}, \arxiv{1203.5436v4} (2013).
+
+\bibitem{Jas}
+H.~Jaspars,
+\emph{The stable conjugation-invariant word norm is rational in free
+groups}, \arxiv{2304.03618v2} (2023).
+
+\bibitem{KKMMM}
+M.~Kawasaki, M.~Kimura, S.~Maruyama, T.~Matsushita and M.~Mimura,
+\emph{Invariant quasimorphisms and generalized mixed Bavard duality},
+\arxiv{2406.04319v2} (2025).
+
+\bibitem{Mar}
+T.~Marquis,
+\emph{Structure of conjugacy classes in Coxeter groups},
+\arxiv{2012.11015v3} (2023).
+
+\bibitem{NV}
+S.~Nugent and J.~Voight,
+\emph{On the arithmetic dimension of triangle groups},
+\arxiv{1510.04637v2} (2016).
+
+\bibitem{Phi}
+E.~Philippe,
+\emph{D\'etermination g\'eom\'etrique de la systole des groupes de triangles},
+\href{https://doi.org/10.1016/j.crma.2011.10.015}{C.~R. Math. Acad.
+Sci. Paris \textbf{349} (2011), 1183--1186}.
+
+\bibitem{Py}
+P.~Py, \emph{Coxeter groups and K\"ahler groups},
+\arxiv{1211.1493v3} (2013).
+
+\bibitem{Tao}
+B.~Tao, \emph{An extension theorem for quasimorphisms},
+\arxiv{2511.21306v1} (2025).
+\end{thebibliography}
+\end{document}

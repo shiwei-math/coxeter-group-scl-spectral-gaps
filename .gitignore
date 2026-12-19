@@ -1,0 +1,24 @@
+# LaTeX intermediate files
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.dvi
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.run.xml
+*.bcf
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*~
+.DS_Store
+Thumbs.db

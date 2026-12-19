@@ -1,0 +1,32 @@
+cff-version: "1.2.0"
+message: "Please cite the accompanying manuscript when using these results or the verification program."
+title: "Stable Commutator Length in Coxeter Groups and Extension from Parabolic Subgroups"
+type: software
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+authors:
+  - given-names: Shiwei
+    family-names: Chen
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: "zabc@njtech.edu.cn"
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+keywords:
+  - Coxeter groups
+  - stable commutator length
+  - reflection length
+  - quasimorphisms
+  - bounded cohomology
+preferred-citation:
+  type: unpublished
+  title: "Stable Commutator Length in Coxeter Groups and Extension from Parabolic Subgroups"
+  authors:
+    - given-names: Shiwei
+      family-names: Chen
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: "zabc@njtech.edu.cn"
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  version: "1.0.0"
+  year: 2026
+  date-released: "2026-12-19"
+  license: MIT
